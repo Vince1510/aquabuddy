@@ -14,6 +14,7 @@
         </div>
 
         <div class="flex h-full shrink-0 items-center gap-10">
+            <!-- search icon -->
             <button type="button" aria-label="Search" class="text-black hover:text-[#089fbd]">
                 <svg class="h-12 w-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"
                     stroke="currentColor" stroke-width="2.5">
@@ -50,14 +51,9 @@
                     </x-slot>
                 </x-dropdown>
 
-                <button type="button" aria-label="Notifications" class="text-[#484848] hover:text-[#089fbd]">
-                    <svg class="h-12 w-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="currentColor"
-                        aria-hidden="true">
-                        <path
-                            d="M24 3a5 5 0 0 0-5 5v1.1C12.7 11.3 9 16.4 9 23v10l-4 5v2h38v-2l-4-5V23c0-6.6-3.7-11.7-10-13.9V8a5 5 0 0 0-5-5Zm-6 39a6 6 0 0 0 12 0H18Z" />
-                    </svg>
-                </button>
+
             @else
+                <!-- buttons login and register -->
                 <a href="{{ route('login') }}" class="text-xl font-medium text-[#172b40] hover:text-[#089fbd]">
                     {{ __('Log in') }}
                 </a>
