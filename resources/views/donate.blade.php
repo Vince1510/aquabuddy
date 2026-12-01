@@ -16,14 +16,28 @@
 <main>
     <section class="bg-[#071D33] p-12">
         <div>
-            <form action="{{ route('donate.store') }}" method="POST" class="flex flex-col gap-4 bg-[#f3f7f8] w-1/2">
+            <form action="{{ route('donate.store') }}" method="POST" class="flex flex-col gap-4 bg-[#f3f7f8] w-1/2 p-6">
                 @csrf
-                <h1>Donate</h1>
-                <div>
-                    <input type="radio" id="oneTime" name="duration" value="oneTime">
-                    <label for="oneTime">One Time</label>
-                    <input type="radio" id="monthly" name="duration" value="monthly">
-                    <label for="monthly">Monthly</label>
+                <h1 class="text-5xl font-bold text-[#071D33]">Donate</h1>
+                <div class="flex">
+                    <label class="flex items-center justify-center
+                           w-1/2 h-20 rounded-l
+                           border-gray-300 cursor-pointer
+                           has-[:checked]:bg-blue-500
+                           has-[:checked]:text-white
+                           has-[:checked]:border-blue-500">
+                        <input type="radio" id="oneTime" name="duration" value="oneTime" class="sr-only" checked>
+                        One Time
+                    </label>
+                    <label for="monthly" class="flex items-center justify-center
+                           w-1/2 h-20 rounded-l
+                           border-gray-300 cursor-pointer
+                           has-[:checked]:bg-blue-500
+                           has-[:checked]:text-white
+                           has-[:checked]:border-blue-500">
+                        <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
+                        Monthly
+                    </label>
                 </div>
 
                 <input type="text" name="amount" placeholder="Amount">
@@ -31,7 +45,7 @@
                 {{ $message }}
                 @enderror
 
-                <input type="submit">
+                <input type="submit" class="bg-[#01CBE1] text-white py-2 px-4 rounded">
             </form>
         </div>
         <div>
