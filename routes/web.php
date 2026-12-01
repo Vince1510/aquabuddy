@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::get('/donate', [DonateController::class, 'index'])->name('donate');
+Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
+
+require __DIR__ . '/auth.php';
