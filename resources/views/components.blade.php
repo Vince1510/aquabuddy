@@ -12,13 +12,13 @@
         <x-search name="search">Vul hier de inhoud in</x-search>
     </div>
     <x-form action="">
-        <h1 class=" text-xl text-blue-950 font-bold">Example Form</h1>
+        <h1 class=" text-3xl text-blue-950 font-bold">Example Form</h1>
         <div class=" flex gap-1">
             <x-input name="Voornaam"></x-input>
             <x-input name="Achternaam"></x-input>
         </div>
-        <x-input name="email"></x-input>
-        <x-input name="Wachtwoord"></x-input>
+        <x-input type="email" name="email"></x-input>
+        <x-input type="password" name="Wachtwoord"></x-input>
         <x-primary-button type="submit">Inloggen</x-primary-button>
     </x-form>
 
