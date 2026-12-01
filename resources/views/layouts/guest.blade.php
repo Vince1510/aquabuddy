@@ -17,7 +17,7 @@
 </head>
 
 <body class="font-sans text-gray-900 antialiased">
-    <div class="min-h-screen flex flex-col items-center sm:pt-0">
+    <div class="min-h-screen flex flex-col items-center sm:pt-0 bg-[#071D33]">
         @include('layouts.navigation')
         <div class=" pt-5">
             <a href="/">
