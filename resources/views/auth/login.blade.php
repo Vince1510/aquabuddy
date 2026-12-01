@@ -1,47 +1,52 @@
 <x-guest-layout>
-    <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+    @if ($errors->any())
+        <x-modal name="login-errors" :show="true" maxWidth="md">
+            <div class="p-6" role="dialog" aria-modal="true" aria-labelledby="login-errors-title">
+                <h2 id="login-errors-title" class="text-lg font-semibold text-red-700">
+                    Login failed
+                </h2>
+                <p class="mt-2 text-sm text-gray-700">Please check your details and try again.</p>
+                <ul class="mt-4 list-inside list-disc space-y-1 text-sm text-red-600">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button"
+                    class="mt-6 rounded-sm bg-cyan-600 px-4 py-2 font-semibold text-white hover:bg-cyan-700"
+                    x-on:click="$dispatch('close-modal', 'login-errors')">
+                    Close
+                </button>
+            </div>
+        </x-modal>
+    @endif
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+    <x-form action="{{ route('login') }}">
+        <h1 class="text-2xl font-extrabold text-blue-950">Login</h1>
+        <x-input type="email" name="email">Email</x-input>
+        <x-input type="password" name="password">Password</x-input>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+        <div class="flex w-full items-center justify-between text-sm">
+            <label for="remember_me" class="inline-flex items-center gap-2 text-gray-700">
+                <input id="remember_me" type="checkbox" name="remember" value="1"
+                    @checked(old('remember'))
+                    class="rounded border-gray-300 text-cyan-600 shadow-sm focus:ring-cyan-500">
+                Remember me
             </label>
-        </div>
 
-        <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a class="text-cyan-600 hover:text-cyan-700" href="{{ route('password.request') }}">
+                    Forgot password?
                 </a>
             @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
         </div>
-    </form>
+
+        <x-primary-button type="submit">Log in</x-primary-button>
+        <a class="self-end text-cyan-500 transition-all duration-100 hover:scale-105 hover:text-cyan-600"
+            href="{{ route('register') }}">
+            Don't have an account?
+            <img src="{{ asset('rightArrow.svg') }}" alt="" class="inline-block h-[1em] w-auto align-middle">
+        </a>
+    </x-form>
 </x-guest-layout>
