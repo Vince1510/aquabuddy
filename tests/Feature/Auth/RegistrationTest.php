@@ -28,4 +28,21 @@ class RegistrationTest extends TestCase
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
     }
+
+    public function test_registration_form_restores_old_values_but_not_passwords(): void
+    {
+        $this->from('/register')->post('/register', [
+            'name' => 'Previous User',
+            'email' => 'invalid-email',
+            'password' => 'password',
+            'password_confirmation' => 'different',
+        ])->assertRedirect('/register');
+
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('value="Previous User"', false)
+            ->assertSee('value="invalid-email"', false)
+            ->assertDontSee('value="password"', false)
+            ->assertDontSee('value="different"', false);
+    }
 }

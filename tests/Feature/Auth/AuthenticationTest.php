@@ -42,6 +42,20 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_login_errors_are_shown_in_popup_and_email_is_restored_but_password_is_not(): void
+    {
+        $this->from('/login')->post('/login', [
+            'email' => 'user@example.com',
+            'password' => 'incorrect-password',
+        ])->assertRedirect('/login');
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('role="dialog"', false)
+            ->assertSee('value="user@example.com"', false)
+            ->assertDontSee('value="incorrect-password"', false);
+    }
+
     public function test_users_can_logout(): void
     {
         $user = User::factory()->create();
