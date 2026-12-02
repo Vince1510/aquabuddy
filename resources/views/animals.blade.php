@@ -13,6 +13,7 @@
                 <td class="p-5 w-24 h-16">Species</td>
                 <td class="p-5 w-24 h-16">Quantity</td>
                 <td class="p-5 w-24 h-16">Worth</td>
+                <td class="p-5 w-24 h-16">Bottles intercepted</td>
             </thead>
             @forelse ($animals as $animal)
                 <tr class="">
@@ -20,6 +21,12 @@
                     <td class="border-2 w-20 h-16 p-5">{{ $animal->name }}</td>
                     <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
                     <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
+                    <td class="border-2 w-20 h-16 p-5">
+                        <div class="flex gap-1 h-full w-full">
+                            <img class="h-full" src="{{ asset('Bottle.svg') }}" alt="Bottle">
+                            <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640)  }}</span>
+                    </td>
+                    </div>
                 </tr>
             @empty
                 <li>No fish types are configured yet.</li>
