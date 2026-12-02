@@ -7,9 +7,9 @@
             </a>
 
             <div class="ml-12 flex h-full items-center gap-12">
-                <a href="{{ url('/community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
-                <a href="{{ url('/contact') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Contact</a>
-                <a href="{{ url('/about') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">About us</a>
+                <a href="{{ route('community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
+                <a href="{{ route('contact') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Contact</a>
+                <a href="{{ route('about') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">About us</a>
             </div>
         </div>
 
@@ -59,14 +59,10 @@
                     </svg>
                 </button>
             @else
-                <!-- buttons login and register -->
                 <a href="{{ route('login') }}" class="text-xl font-medium text-[#172b40] hover:text-[#089fbd]">
                     Log in
                 </a>
-                <a href="{{ route('register') }}"
-                    class="rounded-sm bg-[#062139] px-6 py-3 text-xl font-semibold text-[#a2e8ef] hover:bg-[#0b304d]">
-                    Register
-                </a>
+
             @endauth
 
             <a href="{{ route('donate') }}"
