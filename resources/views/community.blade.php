@@ -22,8 +22,8 @@
             <p>{{ $community->description }}</p>
             <p>{{ $community->goal }}</p>
             <p>{{ $community->progress }}</p>
-            @if(auth()->check())
-                <form action="" method="POST">
+            @if(auth()->check() && !in_array($community->id, $userCommunities->pluck('community_id')->toArray()))
+                <form action="{{ route('community.join') }}" method="POST">
                     @csrf
                     <input type="hidden" name="community_id" value="{{ $community->id }}">
                     <x-primary-button>Join</x-primary-button>
