@@ -37,8 +37,11 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
+                        <x-dropdown-link :href="route('animals')">
                             Profile
+                        </x-dropdown-link>
+                        <x-dropdown-link :href="route('profile.edit')">
+                            Account
                         </x-dropdown-link>
 
                         <form method="POST" action="{{ route('logout') }}">

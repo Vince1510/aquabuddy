@@ -20,9 +20,9 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/account', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/account', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/account', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 
@@ -37,7 +37,7 @@ Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
 Route::get('/aquarium', [AquariumController::class, 'index'])->name('aquarium');
-Route::get('/animals', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
+Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
 
 require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
