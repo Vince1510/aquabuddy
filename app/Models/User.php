@@ -36,4 +36,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Community::class);
     }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
+    }
 }

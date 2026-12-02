@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AnimalsController;
+use App\Http\Controllers\AquariumController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\HistoryController;
@@ -20,12 +22,10 @@ Route::get('/dashboard', function () {
 
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    Route::get('/profile/history', [HistoryController::class, 'index'])->name('profile.history');
-
+    Route::get('/account', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/account', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/account', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/account/history', [HistoryController::class, 'index'])->name('profile.history');
 });
 
 
@@ -39,6 +39,10 @@ Route::get('/about', function () {
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
+Route::get('/aquarium', [AquariumController::class, 'index'])->name('aquarium');
+Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
+
+require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
 Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
 require __DIR__ . '/auth.php';
