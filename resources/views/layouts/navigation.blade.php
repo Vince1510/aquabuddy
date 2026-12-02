@@ -7,7 +7,7 @@
             </a>
 
             <div class="ml-12 flex h-full items-center gap-12">
-                <a href="{{ url('/#community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
+                <a href="{{ route('community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
                 <a href="{{ url('/#contact') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Contact</a>
                 <a href="{{ url('/#about') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">About us</a>
             </div>

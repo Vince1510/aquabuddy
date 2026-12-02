@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -25,4 +26,6 @@ Route::middleware('auth')->group(function () {
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
+Route::get('/community', [CommunityController::class, 'index'])->name('community');
+Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
 require __DIR__ . '/auth.php';
