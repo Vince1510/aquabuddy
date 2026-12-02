@@ -1,3 +1,29 @@
-<div>
-    <!-- Simplicity is the consequence of refined emotions. - Jean D'Alembert -->
-</div>
+<x-app-layout>
+    <main class=" bg-white flex items-center min-h-full w-full flex-col gap-6 pb-16 text-gray-900 dark:text-gray-100">
+        <header class=" flex flex-col items-center justify-center mt-0 w-full m-0 bg-[rgb(6,33,57)] py-5 min-h-72">
+            <div class=" flex flex-col justify-start gap-5">
+                <h1 class="text-5xl font-extrabold">Your animals</h1>
+                <h2 class=" text-2xl text-[#A8EAF0]">Total donated: €{{ number_format($donationTotal) }}</p>
+            </div>
+        </header>
+
+        <table class="text-black mt-2">
+            <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
+                <td class="p-5 w-24 h-16"></td>
+                <td class="p-5 w-24 h-16">Species</td>
+                <td class="p-5 w-24 h-16">Quantity</td>
+                <td class="p-5 w-24 h-16">Worth</td>
+            </thead>
+            @forelse ($animals as $animal)
+                <tr class="">
+                    <td class="border-2 w-20 h-16 p-5"><img src="{{ asset($animal->image) }}" alt=""></td>
+                    <td class="border-2 w-20 h-16 p-5">{{ $animal->name }}</td>
+                    <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
+                    <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
+                </tr>
+            @empty
+                <li>No fish types are configured yet.</li>
+            @endforelse
+        </table>
+    </main>
+</x-app-layout>

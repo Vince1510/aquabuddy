@@ -30,8 +30,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function communities(): HasMany
     {
         return $this->hasMany(Community::class);
+    }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
     }
 }

@@ -38,6 +38,6 @@ Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
 Route::get('/aquarium', [AquariumController::class, 'index'])->name('aquarium');
-Route::get('/animals', [AnimalsController::class, 'index'])->name('animals');
+Route::get('/animals', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
