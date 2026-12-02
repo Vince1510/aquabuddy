@@ -29,7 +29,7 @@
                     </div>
                 </tr>
             @empty
-                <li>No fish types are configured yet.</li>
+                <li class=" text-black">No fish types are configured yet.</li>
             @endforelse
         </table>
     </main>
