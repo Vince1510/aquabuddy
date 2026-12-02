@@ -7,9 +7,9 @@
             </a>
 
             <div class="ml-12 flex h-full items-center gap-12">
-                <a href="{{ url('/#community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
-                <a href="{{ url('/#contact') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Contact</a>
-                <a href="{{ url('/#about') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">About us</a>
+                <a href="{{ url('/community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
+                <a href="{{ url('/contact') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Contact</a>
+                <a href="{{ url('/about') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">About us</a>
             </div>
         </div>
 
@@ -38,14 +38,14 @@
 
                     <x-slot name="content">
                         <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                            Profile
                         </x-dropdown-link>
 
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <x-dropdown-link :href="route('logout')"
                                 onclick="event.preventDefault(); this.closest('form').submit();">
-                                {{ __('Log Out') }}
+                                Log Out
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -61,11 +61,11 @@
             @else
                 <!-- buttons login and register -->
                 <a href="{{ route('login') }}" class="text-xl font-medium text-[#172b40] hover:text-[#089fbd]">
-                    {{ __('Log in') }}
+                    Log in
                 </a>
                 <a href="{{ route('register') }}"
                     class="rounded-sm bg-[#062139] px-6 py-3 text-xl font-semibold text-[#a2e8ef] hover:bg-[#0b304d]">
-                    {{ __('Register') }}
+                    Register
                 </a>
             @endauth
 
@@ -76,3 +76,39 @@
         </div>
     </div>
 </nav>
+
+<!-- breadcrumb -->
+@php
+    $isHomePage = request()->is('/');
+    $currentPage = match (request()->route()?->getName()) {
+        'dashboard' => 'Dashboard',
+        'profile.edit' => 'Profile',
+        'community' => 'Community',
+        'contact' => 'Contact',
+        'about' => 'About us',
+        'donate' => 'Donate',
+        'login' => 'Log in',
+        'register' => 'Register',
+        'password.request', 'password.reset' => 'Reset password',
+        'verification.notice', 'verification.verify' => 'Email verification',
+        'password.confirm' => 'Confirm password',
+        default => $isHomePage ? 'Home' : str(request()->segment(1) ?? 'Page')->headline(),
+    };
+@endphp
+
+
+<!-- alleen op homepage verdwijnt de breadcrumb -->
+@unless ($isHomePage)
+    <nav aria-label="Breadcrumb" class="border-t border-slate-100 bg-white px-2 py-2">
+        <ol class="flex items-center gap-2 text-sm text-[#172b40]">
+            <li>
+                <a href="{{ url('/') }}"
+                    class="rounded-sm hover:text-[#089fbd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#089fbd]">
+                    Home
+                </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-medium">{{ $currentPage }}</li>
+        </ol>
+    </nav>
+@endunless
