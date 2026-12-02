@@ -22,11 +22,11 @@
                     <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
                     <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
                     <td class="border-2 w-20 h-16 p-5">
-                        <div class="flex gap-1 h-full w-full">
-                            <img class="h-full" src="{{ asset('Bottle.svg') }}" alt="Bottle">
+                        <div class="flex items-center gap-5 h-full w-full">
+                            <img class=" max-h-16" src="{{ asset('Bottle.svg') }}" alt="Bottle">
                             <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640)  }}</span>
+                        </div>
                     </td>
-                    </div>
                 </tr>
             @empty
                 <li class=" text-black">No fish types are configured yet.</li>
