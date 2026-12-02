@@ -11,7 +11,7 @@ class CommunityController extends Controller
     public function index()
     {
         $communities = Community::all();
-        $userCommunities = CommunityUser::where('user_id', auth()->id())->get();
+        $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
 
         return view('community', compact('communities', 'userCommunities'));
     }
