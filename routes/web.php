@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -22,9 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/community', function () {
-    return view('community');
-})->name('community');
+
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
@@ -35,4 +34,6 @@ Route::get('/about', function () {
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
-require __DIR__.'/auth.php';
+Route::get('/community', [CommunityController::class, 'index'])->name('community');
+Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
+require __DIR__ . '/auth.php';
