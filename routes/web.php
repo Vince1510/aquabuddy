@@ -23,6 +23,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
