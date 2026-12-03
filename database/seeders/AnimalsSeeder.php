@@ -12,28 +12,29 @@ class AnimalsSeeder extends Seeder
      */
     public function run(): void
     {
-        Animal::query()->insert([
+        $animals = [
             [
                 'name' => 'Big Fish',
                 'value' => 1000,
                 'image' => 'bigFish.png',
-                'created_at' => now(),
-                'updated_at' => now(),
             ],
             [
                 'name' => 'Medium Fish',
                 'value' => 100,
                 'image' => 'mediumFish.png',
-                'created_at' => now(),
-                'updated_at' => now(),
             ],
             [
                 'name' => 'Small Fish',
                 'value' => 10,
                 'image' => 'smallFish.png',
-                'created_at' => now(),
-                'updated_at' => now(),
             ],
-        ]);
+        ];
+
+        foreach ($animals as $animal) {
+            Animal::query()->updateOrCreate(
+                ['name' => $animal['name']],
+                ['value' => $animal['value'], 'image' => $animal['image']],
+            );
+        }
     }
 }
