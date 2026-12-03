@@ -15,7 +15,7 @@ class HomepageTest extends TestCase
             ->assertSeeText('The ocean connects us.')
             ->assertSee(route('donate'))
             ->assertSee(route('community'))
-            ->assertSee(route('aquarium'))
+            ->assertSee(route('ocean'))
             ->assertSee(route('about'))
             ->assertSee(route('contact'))
             ->assertSeeText('Example donation progress')

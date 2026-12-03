@@ -1,8 +1,8 @@
 (() => {
-    const aquarium = document.querySelector("[data-aquarium]");
+    const ocean = document.querySelector("[data-ocean]");
     const randomBetween = (min, max) => Math.random() * (max - min) + min;
     const animals = Array.from(
-        aquarium.querySelectorAll("[data-animal]"),
+        ocean.querySelectorAll("[data-animal]"),
         (element) => ({
             element,
             x: 0,
@@ -15,6 +15,10 @@
             startY: Math.random() * 0.75,
         }),
     );
+    if (animals.length === 0) {
+        return;
+    }
+
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -32,11 +36,11 @@
             animal.height = animal.element.offsetHeight;
             animal.x = Math.min(
                 animal.x,
-                Math.max(0, aquarium.clientWidth - animal.width),
+                Math.max(0, ocean.clientWidth - animal.width),
             );
             animal.y = Math.min(
                 animal.y,
-                Math.max(0, aquarium.clientHeight - animal.height),
+                Math.max(0, ocean.clientHeight - animal.height),
             );
             draw(animal);
         });
@@ -53,8 +57,8 @@
             : 0;
         previousTime = time;
         animals.forEach((animal) => {
-            const maxX = Math.max(0, aquarium.clientWidth - animal.width);
-            const maxY = Math.max(0, aquarium.clientHeight - animal.height);
+            const maxX = Math.max(0, ocean.clientWidth - animal.width);
+            const maxY = Math.max(0, ocean.clientHeight - animal.height);
             animal.x += animal.velocityX * elapsed;
             animal.y += animal.velocityY * elapsed;
 
@@ -81,12 +85,12 @@
     animals.forEach((animal) => {
         animal.x = Math.max(
             0,
-            (aquarium.clientWidth - animal.element.offsetWidth) *
+            (ocean.clientWidth - animal.element.offsetWidth) *
                 animal.startX,
         );
         animal.y = Math.max(
             0,
-            (aquarium.clientHeight - animal.element.offsetHeight) *
+            (ocean.clientHeight - animal.element.offsetHeight) *
                 animal.startY,
         );
         draw(animal);

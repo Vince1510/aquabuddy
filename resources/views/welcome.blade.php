@@ -94,7 +94,7 @@
                         <p class="mt-3 text-sm leading-relaxed text-[#4c4c4c]">Support ocean conservation with a
                             donation that feels right for you.</p>
                     </a>
-                    <a href="{{ route('aquarium') }}"
+                    <a href="{{ route('ocean') }}"
                         class="group min-h-40 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                             aria-hidden="true">
@@ -135,7 +135,7 @@
                         Make your support something you can see. Discover your personal ocean, meet colourful marine
                         buddies and enjoy watching your underwater world grow.
                     </p>
-                    <a href="{{ route('aquarium') }}"
+                    <a href="{{ route('ocean') }}"
                         class="mt-5 inline-flex items-center justify-center rounded-sm bg-[#00c5d8] px-6 py-3 text-sm font-bold text-[#071d33] transition hover:bg-[#55dce8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071d33]">
                         Start my ocean
                     </a>
@@ -238,7 +238,7 @@
                 <h2 class="font-semibold">Explore</h2>
                 <ul class="mt-3 space-y-1 text-sm">
                     <li><a href="{{ route('community') }}" class="hover:text-[#008b9b]">Community</a></li>
-                    <li><a href="{{ route('aquarium') }}" class="hover:text-[#008b9b]">My ocean</a></li>
+                    <li><a href="{{ route('ocean') }}" class="hover:text-[#008b9b]">My ocean</a></li>
                     <li><a href="{{ route('donate') }}" class="hover:text-[#008b9b]">Donate</a></li>
                 </ul>
             </div>
