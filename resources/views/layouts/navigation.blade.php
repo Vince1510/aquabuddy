@@ -1,35 +1,31 @@
-<nav class="h-[84px] w-full bg-white">
-    <div class="flex h-full items-center justify-between px-2">
-        <div class="flex h-full shrink-0 items-center">
-            <a href="{{ url('/') }}" class="flex items-center gap-2">
-                <x-application-logo class="h-[48px] w-[48px] object-contain" />
-                <span aria-hidden="true" class="text-2xl font-bold tracking-tight text-[#0b2238]">AquaBuddy</span>
+<nav x-data="{ mobileMenuOpen: false }" class="relative z-20 w-full bg-white">
+    <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div class="flex min-w-0 items-center gap-8">
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-1.5">
+                <x-application-logo class="h-8 w-8 object-contain" />
+                <span class="text-base font-bold tracking-tight text-[#0b2238]">AquaBuddy</span>
             </a>
 
-            <div class="ml-12 flex h-full items-center gap-12">
-                <a href="{{ route('community') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Community</a>
-                <a href="{{ route('contact') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">Contact</a>
-                <a href="{{ route('about') }}" class="text-2xl text-[#172b40] hover:text-[#089fbd]">About us</a>
+            <div class="hidden items-center gap-7 md:flex">
+                <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
+                <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
+                <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
             </div>
         </div>
 
-        <div class="flex h-full shrink-0 items-center gap-10">
-            <!-- search icon -->
+        <div class="flex shrink-0 items-center gap-3 sm:gap-5">
             <button type="button" aria-label="Search" class="text-black hover:text-[#089fbd]">
-                <svg class="h-12 w-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"
-                    stroke="currentColor" stroke-width="2.5">
-                    <circle cx="21" cy="21" r="17" />
-                    <path stroke-linecap="round" d="m33.5 33.5 12 12" />
+                <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" d="m19 19 6 6" />
                 </svg>
             </button>
 
             @auth
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button type="button" aria-label="Account"
-                            class="flex h-12 w-12 items-center justify-center rounded-full bg-[#e5e5e5] text-[#777] hover:bg-[#d8d8d8]">
-                            <svg class="h-10 w-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"
-                                fill="currentColor" aria-hidden="true">
+                        <button type="button" aria-label="Account" class="flex h-7 w-7 items-center justify-center rounded-full bg-[#e5e5e5] text-[#777] hover:bg-[#d8d8d8]">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
                                 <circle cx="20" cy="13" r="9" />
                                 <path d="M4 37a16 16 0 0 1 32 0H4Z" />
                             </svg>
@@ -37,41 +33,46 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('animals')">
-                            Profile
-                        </x-dropdown-link>
-                        <x-dropdown-link :href="route('profile.edit')">
-                            Account
-                        </x-dropdown-link>
-
+                        <x-dropdown-link :href="route('animals')">Profile</x-dropdown-link>
+                        <x-dropdown-link :href="route('profile.edit')">Account</x-dropdown-link>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <x-dropdown-link :href="route('logout')"
-                                onclick="event.preventDefault(); this.closest('form').submit();">
+                            <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">
                                 Log Out
                             </x-dropdown-link>
                         </form>
                     </x-slot>
                 </x-dropdown>
-
-                <button type="button" aria-label="Notifications" class="text-[#484848] hover:text-[#089fbd]">
-                    <svg class="h-12 w-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="currentColor"
-                        aria-hidden="true">
-                        <path
-                            d="M24 3a5 5 0 0 0-5 5v1.1C12.7 11.3 9 16.4 9 23v10l-4 5v2h38v-2l-4-5V23c0-6.6-3.7-11.7-10-13.9V8a5 5 0 0 0-5-5Zm-6 39a6 6 0 0 0 12 0H18Z" />
-                    </svg>
-                </button>
             @else
-                <a href="{{ route('login') }}" class="text-xl font-medium text-[#172b40] hover:text-[#089fbd]">
-                    Log in
+                <a href="{{ route('login') }}" aria-label="Log in" class="flex h-7 w-7 items-center justify-center rounded-full bg-[#e5e5e5]">
+                    <img src="{{ asset('profile.svg') }}" alt="" class="h-6 w-6">
                 </a>
-
             @endauth
 
-            <a href="{{ route('donate') }}"
-                class="flex items-center rounded-sm bg-[#062139] px-6 py-3 text-xl font-semibold text-[#a2e8ef] hover:bg-[#0b304d]">
+            <button type="button" aria-label="Notifications" class="text-[#484848] hover:text-[#089fbd]">
+                <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+                    <path d="M14 2a3 3 0 0 0-3 3v.7C7.2 7 5 10 5 14v6l-2 3v1h22v-1l-2-3v-6c0-4-2.2-7-6-8.3V5a3 3 0 0 0-3-3Zm-3.5 23a3.5 3.5 0 0 0 7 0h-7Z" />
+                </svg>
+            </button>
+
+            <a href="{{ route('donate') }}" class="hidden items-center rounded-sm bg-[#062139] px-5 py-2 text-sm font-bold text-[#a2e8ef] hover:bg-[#0b304d] sm:inline-flex">
                 Donate Now
             </a>
+
+            <button type="button" aria-label="Open menu" aria-controls="mobile-navigation" x-bind:aria-expanded="mobileMenuOpen.toString()" x-on:click="mobileMenuOpen = !mobileMenuOpen" class="inline-flex items-center justify-center rounded p-1 text-[#071d33] hover:bg-[#f1f6f7] md:hidden">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-navigation" x-show="mobileMenuOpen" x-transition class="absolute inset-x-0 top-full border-t border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden">
+        <div class="flex flex-col gap-4">
+            <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
+            <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
+            <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
+            <a href="{{ route('donate') }}" class="text-sm font-bold text-[#089fbd]">Donate Now</a>
         </div>
     </div>
 </nav>
