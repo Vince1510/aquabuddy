@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Support ocean conservation, grow your aquarium, and find your people with AquaBuddy.">
+        content="Support ocean conservation, grow your ocean, and find your people with AquaBuddy.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'AquaBuddy') }}</title>
 
@@ -51,7 +51,7 @@
                         A better ocean.<br>A buddy at<br class="hidden sm:block"> your side.
                     </h1>
                     <p class="mt-5 max-w-xl text-base leading-relaxed text-white/90">
-                        Protect marine life, connect with a community and watch your own aquarium come to life. Make a
+                        Protect marine life, connect with a community and watch your own ocean come to life. Make a
                         difference with AquaBuddy.
                     </p>
                     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -94,15 +94,15 @@
                         <p class="mt-3 text-sm leading-relaxed text-[#4c4c4c]">Support ocean conservation with a
                             donation that feels right for you.</p>
                     </a>
-                    <a href="{{ route('aquarium') }}"
+                    <a href="{{ route('ocean') }}"
                         class="group min-h-40 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                             aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3 8c2.25 0 2.25 2 4.5 2S9.75 8 12 8s2.25 2 4.5 2S18.75 8 21 8M3 13c2.25 0 2.25 2 4.5 2S9.75 13 12 13s2.25 2 4.5 2 2.25-2 4.5-2" />
                         </svg>
-                        <h3 class="mt-4 text-xl font-bold">Bring your aquarium to life</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-[#4c4c4c]">Grow your personal aquarium as you
+                        <h3 class="mt-4 text-xl font-bold">Bring your ocean to life</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-[#4c4c4c]">Grow your personal ocean as you
                             continue your AquaBuddy journey.</p>
                     </a>
                     <a href="{{ route('community') }}"
@@ -129,15 +129,15 @@
                 </div>
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wide">Meet your new happy place</p>
-                    <h2 class="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Your own aquarium.<br>A
+                    <h2 class="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Your own ocean.<br>A
                         shared love for the ocean.</h2>
                     <p class="mt-4 text-base leading-relaxed text-[#4c4c4c]">
-                        Make your support something you can see. Discover your personal aquarium, meet colourful marine
+                        Make your support something you can see. Discover your personal ocean, meet colourful marine
                         buddies and enjoy watching your underwater world grow.
                     </p>
-                    <a href="{{ route('aquarium') }}"
+                    <a href="{{ route('ocean') }}"
                         class="mt-5 inline-flex items-center justify-center rounded-sm bg-[#00c5d8] px-6 py-3 text-sm font-bold text-[#071d33] transition hover:bg-[#55dce8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071d33]">
-                        Start my aquarium
+                        Start my ocean
                     </a>
                 </div>
             </div>
@@ -194,11 +194,11 @@
                     <article class="py-4 first:pt-0">
                         <h3 class="text-lg font-semibold">What is AquaBuddy?</h3>
                         <p class="mt-2 text-sm leading-relaxed text-[#4c4c4c]">AquaBuddy brings donations, a personal
-                            aquarium and a community of ocean lovers together in one place.</p>
+                            ocean and a community of ocean lovers together in one place.</p>
                     </article>
                     <article class="py-4">
-                        <h3 class="text-lg font-semibold">How does my aquarium grow?</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-[#4c4c4c]">Your aquarium is part of your donation
+                        <h3 class="text-lg font-semibold">How does my ocean grow?</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#4c4c4c]">Your ocean is part of your donation
                             journey. Keep supporting and discover more of your underwater world.</p>
                     </article>
                     <article class="py-4 last:pb-0">
@@ -238,7 +238,7 @@
                 <h2 class="font-semibold">Explore</h2>
                 <ul class="mt-3 space-y-1 text-sm">
                     <li><a href="{{ route('community') }}" class="hover:text-[#008b9b]">Community</a></li>
-                    <li><a href="{{ route('aquarium') }}" class="hover:text-[#008b9b]">My aquarium</a></li>
+                    <li><a href="{{ route('ocean') }}" class="hover:text-[#008b9b]">My ocean</a></li>
                     <li><a href="{{ route('donate') }}" class="hover:text-[#008b9b]">Donate</a></li>
                 </ul>
             </div>
