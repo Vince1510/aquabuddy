@@ -1,17 +1,21 @@
 @php
     use App\Models\CommunityUser;
-    $progress = $community->progress ?? 0;
-    $goal = $community->goal ?? 0;
+
+    $community = $community ?? null;
+    $userCommunities = $userCommunities ?? [];
+    $progress = $community?->progress ?? 0;
+    $goal = $community?->goal ?? 0;
     $progressPercentage = $goal > 0
         ? min(max(($progress / $goal) * 100, 0), 100)
         : 0;
 
-    $communityMembers = CommunityUser::where('community_id', $community->id)->get();
-    $memberCount = $communityMembers->count();
+    $memberCount = $community
+        ? CommunityUser::where('community_id', $community->id)->count()
+        : 0;
 @endphp
 
 <div class=" bg-gray-700 w-96 m-5 rounded-md text-white px-14 py-16 flex flex-col gap-10">
-    <h2 class="text-4xl font font-bold">{{ $community->name ?? "Team" }}</h2>
+    <h2 class="text-4xl font font-bold">{{ $community?->name ?? "Team" }}</h2>
     <div class=" flex items-center gap-2 text-[#A8EAF0]">
         <img class="h-full" src="{{ asset('profile.svg') }}" alt="users">
         <h3 class=" text-xl font font-semibold">{{ $memberCount ?? "0" }}</h3>
@@ -25,7 +29,7 @@
         </div>
     </div>
 
-    @if(auth()->check() && !in_array($community->id, $userCommunities))
+    @if($community && auth()->check() && !in_array($community->id, $userCommunities))
         <form action="{{ route('community.join') }}" method="POST">
             @csrf
             <input type="hidden" name="community_id" value="{{ $community->id }}">

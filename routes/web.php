@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 Route::get('/components', function () {
     return view('components');
@@ -20,14 +20,12 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-
 Route::middleware('auth')->group(function () {
     Route::get('/account', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/account', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/account', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/account/history', [HistoryController::class, 'index'])->name('profile.history');
 });
-
 
 Route::get('/contact', function () {
     return view('contact');
@@ -42,7 +40,7 @@ Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.s
 Route::get('/aquarium', [AquariumController::class, 'index'])->name('aquarium');
 Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
 Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
