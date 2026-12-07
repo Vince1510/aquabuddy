@@ -34,15 +34,14 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-Route::get('/donate', [DonateController::class, 'index'])->name('donate');
+Route::get('/donate/{id?}', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
 Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
-Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
 Route::get('/community/{slug}', [CommunityController::class, 'show'])->name('community.show');
-Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])->name('community.demo-join');
-require __DIR__.'/auth.php';
+Route::post('/community/{id}/join', [CommunityController::class, 'join'])->name('community.join');
+require __DIR__ . '/auth.php';
