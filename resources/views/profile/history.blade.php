@@ -13,11 +13,11 @@
                     <th class="p-5 w-48 h-16">Date</th>
                     <th class="p-5 w-52 h-16">Amount</th>
                     <th class="p-5 w-52 h-16">Type</th>
-                    <td class="p-5 w-24 h-16">Bottles intercepted</td>
+                    <th class="p-5 w-24 h-16">Bottles intercepted</th>
                 </tr>
                 </thead>
-                <tbody>
                 @foreach($donations as $donation)
+                    <tbody>
                     <tr>
                         <td class="border-2  h-16 p-5">{{$donation->created_at->format("d-m-Y")}}</td>
                         <td class="border-2  h-16 p-5">€ {{$donation->amount}}</td>
@@ -29,7 +29,7 @@
                             </div>
                         </td>
                     </tr>
-                </tbody>
+                    </tbody>
                 @endforeach
             </table>
         </section>
