@@ -15,22 +15,9 @@ class AnimalsController extends Controller
     public function index(): View
     {
         $donationTotal = (float) Auth::user()->donations()->sum('amount');
-        $remainingAmountInCents = (int) round($donationTotal * 100);
-        $animals = Animal::query()
-            ->where('value', '>', 0)
-            ->orderByDesc('value')
-            ->orderBy('id')
-            ->get();
+        $animals = Animal::earnedForDonationTotal($donationTotal);
 
-        foreach ($animals as $animal) {
-            $fishValueInCents = (int) $animal->value * 100;
-            $animal->quantity = intdiv($remainingAmountInCents, $fishValueInCents);
-            $remainingAmountInCents %= $fishValueInCents;
-        }
-
-        $unallocatedAmount = $remainingAmountInCents / 100;
-
-        return view('animals', compact('donationTotal', 'animals', 'unallocatedAmount'));
+        return view('animals', compact('donationTotal', 'animals'));
     }
 
     /**

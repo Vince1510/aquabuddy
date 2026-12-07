@@ -5,16 +5,23 @@ namespace App\Http\Controllers;
 use App\Models\Animal;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
-class AquariumController extends Controller
+class OceanController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index(): View
     {
-        return view('aquarium', [
-            'animals' => Animal::query()->get(),
+        $user = Auth::user();
+        $donationTotal = $user === null ? 0 : (float) $user->donations()->sum('amount');
+        $animals = Animal::earnedForDonationTotal($donationTotal)
+            ->filter(fn (Animal $animal): bool => $animal->quantity > 0)
+            ->values();
+
+        return view('ocean', [
+            'animals' => $animals,
         ]);
     }
 

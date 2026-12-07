@@ -1,8 +1,8 @@
 <x-app-layout>
-    <main class=" bg-white flex items-center min-h-full w-full flex-col gap-6 pb-16 text-gray-900 dark:text-gray-100">
+    <main class=" bg-white flex items-center min-h-full w-full flex-col gap-6 pb-16 text-gray-900">
         <header class=" flex flex-col items-center justify-center mt-0 w-full m-0 bg-[rgb(6,33,57)] py-5 min-h-72">
             <div class=" flex flex-col justify-start gap-5">
-                <h1 class="text-5xl font-extrabold">Your animals</h1>
+                <h1 class="text-5xl font-extrabold text-white">Your animals</h1>
                 <h2 class=" text-2xl text-[#A8EAF0]">Total donated: €{{ number_format($donationTotal) }}</p>
             </div>
         </header>
