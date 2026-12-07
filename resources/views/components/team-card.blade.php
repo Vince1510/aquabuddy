@@ -38,7 +38,8 @@
     @endif
 
     <div class=" flex justify-end">
-        <a class=" text-cyan-400 hover:text-cyan-500 hover:scale-105" href="#">view more</a>
+        <a class=" text-cyan-400 hover:text-cyan-500 hover:scale-105"
+           href="{{route('community.show', $community->id)}}">view more</a>
 
     </div>
 </div>
