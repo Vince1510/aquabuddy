@@ -24,13 +24,13 @@
         <h3 class=" text-[#A8EAF0] font-semibold">Goal: €{{ $goal }}</h3>
         <div class=" w-full h-7 bg-[rgb(6,33,57)] rounded-xl">
             <div class="h-full w-[var(--progress-width)] rounded-xl bg-[#A8EAF0]"
-                 style="--progress-width: {{ $progressPercentage }}%;">
+                style="--progress-width: {{ $progressPercentage }}%;">
             </div>
         </div>
     </div>
 
     @if($community && auth()->check() && !in_array($community->id, $userCommunities))
-        <form action="{{ route('community.join') }}" method="POST">
+        <form action="{{ route('community.join', ['id' => $community->id]) }}" method="POST">
             @csrf
             <input type="hidden" name="community_id" value="{{ $community->id }}">
             <x-primary-button>Join team</x-primary-button>
@@ -39,7 +39,7 @@
 
     <div class=" flex justify-end">
         <a class=" text-cyan-400 hover:text-cyan-500 hover:scale-105"
-           href="{{route('community.show', $community->id)}}">view more</a>
+            href="{{route('community.show', $community->id)}}">view more</a>
 
     </div>
 </div>
