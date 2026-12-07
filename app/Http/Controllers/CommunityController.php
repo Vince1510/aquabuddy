@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Community;
 use App\Models\CommunityUser;
 use Illuminate\Http\Request;
+use function Laravel\Prompts\title;
 
 class CommunityController extends Controller
 {
@@ -42,9 +43,12 @@ class CommunityController extends Controller
 
     }
 
-    public function show(Request $request, int $id)
+    public function show(Request $request)
     {
+        $id = $request->route('id');
+
         $community = Community::findOrFail($id);
+
         $joined = in_array($id, $request->session()->get('joined_communities', []), true);
 
         return view('community-show', compact('community', 'joined'));
