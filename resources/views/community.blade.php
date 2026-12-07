@@ -6,6 +6,16 @@
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
                 Join ocean lovers working together to make a difference. Pick a team and help its goal grow.
             </p>
+
+            <div class="flex gap-4">
+                <form action="{{ route('community.search') }}" method="GET" id="community-search" class="flex-1">
+                    <x-search name="name" value="{{ request('name') }}"></x-search>
+                </form>
+                <button type="button" x-data="" x-on:click="$dispatch('open-modal', 'search-modal')">
+                    <img src="{{ asset('filtericon.svg') }}" alt="" class="h-5 w-5">
+                </button>
+            </div>
+
         </div>
     </section>
 
@@ -14,4 +24,43 @@
             <x-team-card :community="$community" :userCommunities="$userCommunities"/>
         @endforeach
     </section>
+
+
+    <x-modal name="search-modal" class="bg-black text-white">
+        <div class="bg-[#071D33] p-4 flex flex-col gap-4">
+            <div class="flex justify-between">
+                <h2 class="text-white text-5xl">Filter</h2>
+                <button type="button" x-data="" x-on:click="$dispatch('close-modal', 'search-modal')"
+                        class="text-[#A8EAF0] text-5xl">
+                    X
+                </button>
+            </div>
+
+            <h3 class="text-[#A8EAF0]">Goal</h3>
+            <div>
+                <input type="text" id="goal-min" name="goal-min" form="community-search" placeholder="Min"
+                       value="{{ request('goal-min') }}">
+                <input type="text" id="goal-max" name="goal-max" form="community-search" placeholder="Max"
+                       value="{{ request('goal-max') }}">
+            </div>
+
+            <h3 class="text-[#A8EAF0]">Members</h3>
+            <div>
+                <input type="text" id="members-min" name="members-min" form="community-search" placeholder="Min"
+                       value="{{ request('members-min') }}">
+                <input type="text" id="members-max" name="members-max" form="community-search" placeholder="Max"
+                       value="{{ request('members-max') }}">
+            </div>
+
+            <x-primary-button type="submit" form="community-search">
+                Apply Filters
+            </x-primary-button>
+
+            <form action="{{ route('community') }}" method="GET">
+                <x-secondary-button type="submit">
+                    Clear Filters
+                </x-secondary-button>
+            </form>
+        </div>
+    </x-modal>
 </x-app-layout>
