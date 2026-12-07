@@ -34,7 +34,7 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-Route::get('/donate', [DonateController::class, 'index'])->name('donate');
+Route::get('/donate/{id?}', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
