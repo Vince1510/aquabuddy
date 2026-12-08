@@ -30,11 +30,13 @@ class DonateController extends Controller
             'duration' => 'required',
         ]);
 
-        DB::transaction(function () use ($request): void {
+        $userId = auth()->id();
+
+        DB::transaction(function () use ($request, $userId): void {
             $donation = new Donation;
             $donation->amount = $request->amount;
-            $donation->user_id = auth()->id();
-            $donation->monthly = $request->duration === 'monthly';
+            $donation->user_id = $userId;
+            $donation->monthly = $userId !== null && $request->duration === 'monthly';
             $donation->save();
 
             $animal = Animal::query()
