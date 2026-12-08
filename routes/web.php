@@ -6,6 +6,7 @@ use App\Http\Controllers\DonateController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\OceanController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -40,6 +41,7 @@ Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.s
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
 Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
 
+
 require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
 Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
@@ -47,3 +49,5 @@ Route::post('/community/join', [CommunityController::class, 'join'])->name('comm
 Route::get('/community/{slug}', [CommunityController::class, 'show'])->name('community.show');
 Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])->name('community.demo-join');
 require __DIR__ . '/auth.php';
+
+Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
