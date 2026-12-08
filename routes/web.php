@@ -1,10 +1,19 @@
 <?php
 
+use App\Http\Controllers\AnimalsController;
+use App\Http\Controllers\CommunityController;
+use App\Http\Controllers\DonateController;
+use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\OceanController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+})->name('home');
+
+Route::get('/components', function () {
+    return view('components');
 });
 
 Route::get('/dashboard', function () {
@@ -12,10 +21,29 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/account', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/account', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/account', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/account/history', [HistoryController::class, 'index'])->name('profile.history');
 });
 
-require __DIR__ . '/auth.php';
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
 
+Route::get('/donate/{id?}', [DonateController::class, 'index'])->name('donate');
+Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
+
+Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
+Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
+
+require __DIR__ . '/auth.php';
+Route::get('/community', [CommunityController::class, 'index'])->name('community');
+Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
+Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
+Route::get('/community/{slug}', [CommunityController::class, 'show'])->name('community.show');
+Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])->name('community.demo-join');
+require __DIR__ . '/auth.php';
