@@ -22,6 +22,9 @@
                     class="flex flex-col gap-4 bg-[#f3f7f8] w-1/2 rounded-md p-6">
                     @csrf
                     <h1 class="text-5xl font-bold text-[#071D33]">Donate</h1>
+                    @if (!Auth::check())
+                        <span>Make an account to access monthly donations</span>
+                    @endif
                     <div class="flex">
                         <label class="flex items-center justify-center
                            w-1/2 h-20 rounded-l
@@ -32,15 +35,21 @@
                             <input type="radio" id="oneTime" name="duration" value="oneTime" class="sr-only" checked>
                             One Time
                         </label>
-                        <label for="monthly" class="flex items-center justify-center
-                           w-1/2 h-20 rounded-l
-                           border-gray-300 cursor-pointer
-                           has-[:checked]:bg-[#071D33]
-                           has-[:checked]:text-white
-                           has-[:checked]:border-[#071D33]">
-                            <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
-                            Monthly
-                        </label>
+                        @if (Auth::check())
+                            <label for="monthly" class="flex items-center justify-center
+                                                                               w-1/2 h-20 rounded-l
+                                                                               border-gray-300 cursor-pointer
+                                                                               has-[:checked]:bg-[#071D33]
+                                                                               has-[:checked]:text-white
+                                                                               has-[:checked]:border-[#071D33]">
+                                <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
+                                Monthly
+                            </label>
+                        @else
+                            <span
+                                class=" w-1/2 h-20 bg-gray-300 flex items-center justify-center text-gray-500 select-none">Monthly</span>
+                        @endif
+
                     </div>
 
                     <input type="number" min="1" max="10000" name="amount" id="amount" placeholder="Amount">
