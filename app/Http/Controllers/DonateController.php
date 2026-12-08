@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Donation;
+use App\Models\Animal;
 use App\Models\Community;
+use App\Models\Donation;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DonateController extends Controller
@@ -20,30 +23,32 @@ class DonateController extends Controller
         return view('donate', compact('community', 'progressPercentage'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'amount' => 'required|numeric|min:0|max_digits:10,2',
-            'duration' => 'required'
+            'duration' => 'required',
         ]);
 
-        $monthly = false;
-        if ($request->duration === 'monthly') {
-            $monthly = true;
-        }
+        $userId = auth()->id();
 
-        //guest id
-        $user_id = null;
-        if (auth()->check()) {
-            $user_id = auth()->id();
-        }
+        DB::transaction(function () use ($request, $userId): void {
+            $donation = new Donation;
+            $donation->amount = $request->amount;
+            $donation->user_id = $userId;
+            $donation->monthly = $userId !== null && $request->duration === 'monthly';
+            $donation->save();
 
-        $donation = new Donation();
-        $donation->amount = $request->amount;
-        $donation->user_id = $user_id;
-        $donation->monthly = $monthly;
-        $donation->save();
+            $animal = Animal::query()
+                ->where('value', '<=', $donation->amount)
+                ->orderByDesc('value')
+                ->orderBy('id')
+                ->first();
 
+            if ($animal !== null) {
+                $donation->animals()->attach($animal->getKey());
+            }
+        });
 
         return redirect('/donate');
     }

@@ -17,11 +17,14 @@
 
     <main>
         <section class="bg-[#071D33] p-12 flex items-center">
-            <div class=" flex-1">
+            <div class=" flex-1 flex flex-col w-1/2 gap-5">
                 <form action="{{ route('donate.store') }}" method="POST"
                     class="flex flex-col gap-4 bg-[#f3f7f8] w-1/2 rounded-md p-6">
                     @csrf
                     <h1 class="text-5xl font-bold text-[#071D33]">Donate</h1>
+                    @if (!Auth::check())
+                        <span>Make an account to access monthly donations</span>
+                    @endif
                     <div class="flex">
                         <label class="flex items-center justify-center
                            w-1/2 h-20 rounded-l
@@ -32,24 +35,38 @@
                             <input type="radio" id="oneTime" name="duration" value="oneTime" class="sr-only" checked>
                             One Time
                         </label>
-                        <label for="monthly" class="flex items-center justify-center
-                           w-1/2 h-20 rounded-l
-                           border-gray-300 cursor-pointer
-                           has-[:checked]:bg-[#071D33]
-                           has-[:checked]:text-white
-                           has-[:checked]:border-[#071D33]">
-                            <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
-                            Monthly
-                        </label>
+                        @if (Auth::check())
+                            <label for="monthly" class="flex items-center justify-center
+                                                                               w-1/2 h-20 rounded-l
+                                                                               border-gray-300 cursor-pointer
+                                                                               has-[:checked]:bg-[#071D33]
+                                                                               has-[:checked]:text-white
+                                                                               has-[:checked]:border-[#071D33]">
+                                <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
+                                Monthly
+                            </label>
+                        @else
+                            <span
+                                class=" w-1/2 h-20 bg-gray-300 flex items-center justify-center text-gray-500 select-none">Monthly</span>
+                        @endif
+
                     </div>
 
-                    <input type="text" name="amount" placeholder="Amount">
+                    <input type="number" min="1" max="10000" name="amount" id="amount" placeholder="Amount">
                     @error('amount')
                         {{ $message }}
                     @enderror
 
                     <input type="submit" class="bg-[#01CBE1] text-white py-2 px-4 rounded" value="Donate">
                 </form>
+                <div class=" h-32 w-1/2 bg-gray-300 rounded-lg p-5 flex items-center justify-start gap-5"
+                    style="display:none" id="impact">
+                    <img class=" h-full" src="{{ asset('Bottle.svg') }}" alt="bottles" draggable="false">
+                    <ul>
+                        <li id="bottles"></li>
+                        <li id="weight"></li>
+                    </ul>
+                </div>
             </div>
             @if (isset($community))
                 <div class=" overflow-hidden flex-1 flex flex-col gap-5">
@@ -69,7 +86,7 @@
                                     <div class=" flex flex-col items-center gap-1 mt-2">
                                         <div
                                             class=" flex justify-center items-center w-14 h-14 aspect-square bg-white rounded-full">
-                                            <img src="{{ asset('profile.svg') }}" alt="{{ $user->name }}">
+                                            <img src="{{ asset('profile.svg') }}" alt="{{ $user->name }}" draggable="false">
                                         </div>
                                     </div>
                                 @endforeach
@@ -96,7 +113,6 @@
                             <ul class=" h-96 overflow-auto">
                                 @foreach ($community->users as $user)
                                     <li class="list-disc">{{ $user->name }}</li>
-
                                 @endforeach
                             </ul>
                         </div>
@@ -107,5 +123,45 @@
         </div>
     </main>
 </body>
+<script>
+
+    // Variables
+
+    const impactField = document.querySelector('#impact');
+    const amountInput = document.querySelector('#amount');
+    const bottlesText = document.querySelector('#bottles');
+    const weightText = document.querySelector('#weight');
+
+    // Eventlistener
+
+    amountInput.addEventListener('input', () => {
+        let amount = Number(amountInput.value);
+        if (amountInput.value > 25000) amountInput.value = 10000;
+        if (amountInput.value < 0) amountInput.value = 0;
+
+        if (amountInput.value.trim() === '' || !Number.isFinite(amount)) {
+            impactField.style.display = 'none'
+            bottlesText.textContent = '';
+            weightText.textContent = '';
+            return;
+        }
+        impactField.style.display = '';
+
+        const bottleCount = amount * 640;
+        const abbreviatedBottleCount = new Intl.NumberFormat('en-US', {
+            notation: 'compact',
+            maximumFractionDigits: 1,
+        }).format(bottleCount);
+
+
+        const plasticWeightKg = new Intl.NumberFormat('en-US', {
+            notation: 'compact',
+            maximumFractionDigits: 1,
+        }).format(bottleCount * 0.02);
+
+        bottlesText.textContent = `This helps us clean up ${abbreviatedBottleCount} bottles`;
+        weightText.textContent = `That's ${plasticWeightKg} kilograms of plastic!`;
+    });
+</script>
 
 </html>
