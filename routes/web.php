@@ -42,6 +42,8 @@ Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')-
 
 require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
+Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
+Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
 Route::get('/community/{slug}', [CommunityController::class, 'show'])->name('community.show');
-Route::post('/community/{id}/join', [CommunityController::class, 'join'])->name('community.join');
+Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])->name('community.demo-join');
 require __DIR__ . '/auth.php';
