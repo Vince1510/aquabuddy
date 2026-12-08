@@ -15,11 +15,11 @@ class AnimalsController extends Controller
     public function index(): View
     {
         $user = Auth::user();
-//        $animals = Animal::all();
-        $donationTotal = (float)Auth::user()->donations()->sum('amount');
-        $animals = Animal::earnedForDonationTotal($donationTotal);
+        $animals = Animal::all();
+//        $donationTotal = (float)Auth::user()->donations()->sum('amount');
+//        $animals = Animal::earnedForDonationTotal($donationTotal);
 
-        return view('animals', compact('donationTotal', 'animals', 'user'));
+        return view('animals', compact('animals', 'user'));
     }
 
     /**

@@ -1,10 +1,14 @@
 <x-app-layout>
     <main class=" bg-white flex items-center min-h-full w-full flex-col gap-6 pb-16 text-gray-900">
-        <header class=" flex flex-col items-center justify-center mt-0 w-full m-0 bg-[rgb(6,33,57)] py-5 min-h-72">
-            <div class=" flex flex-col justify-start gap-5">
+        <header class=" flex items-center justify-center mt-0 w-full m-0 bg-[rgb(6,33,57)] py-5 min-h-72">
+            <div class=" flex flex-col w-56 justify-start gap-5">
                 <h1 class="text-5xl font-extrabold text-white">Welcome {{$user->name}}</h1>
                 <p class=" text-2xl text-[#A8EAF0]">Every donation adds new life to your ocean. Keep contributing and
                     watch your impact grow.</p>
+            </div>
+            <div class="bg-white flex ">
+                <h1>Oceans</h1>
+                <a> </a>
             </div>
         </header>
 
