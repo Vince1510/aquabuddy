@@ -36,12 +36,13 @@
                             One Time
                         </label>
                         @if (Auth::check())
-                            <label for="monthly" class="flex items-center justify-center
-                                                                               w-1/2 h-20 rounded-l
-                                                                               border-gray-300 cursor-pointer
-                                                                               has-[:checked]:bg-[#071D33]
-                                                                               has-[:checked]:text-white
-                                                                               has-[:checked]:border-[#071D33]">
+                            <label for="monthly"
+                                class="flex items-center justify-center
+                                                                                                                                                                                                                               w-1/2 h-20 rounded-l
+                                                                                                                                                                                                                               border-gray-300 cursor-pointer
+                                                                                                                                                                                                                               has-[:checked]:bg-[#071D33]
+                                                                                                                                                                                                                               has-[:checked]:text-white
+                                                                                                                                                                                                                               has-[:checked]:border-[#071D33]">
                                 <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
                                 Monthly
                             </label>
@@ -58,6 +59,7 @@
                     @enderror
 
                     <input type="submit" class="bg-[#01CBE1] text-white py-2 px-4 rounded" value="Donate">
+                    <input type="hidden" id="community" name="community" value="{{ $community->id ?? "" }}">
                 </form>
                 <div class=" h-32 w-1/2 bg-gray-300 rounded-lg p-5 flex items-center justify-start gap-5"
                     style="display:none" id="impact">
@@ -100,8 +102,13 @@
                             <span>€{{ $community->goal }}</span>
                         </div>
                         <div class="w-full relative h-7 bg-[rgb(6,33,57)] rounded-xl">
-                            <div class="h-full w-[var(--progress-width)] rounded-xl bg-cyan-400"
+                            <div class="relative z-10 h-full w-[var(--progress-width)] rounded-xl bg-cyan-400"
                                 style="--progress-width: {{ $progressPercentage }}%;">
+                            </div>
+                            <div class="z-0 absolute top-0 left-0 h-full w-[var(--concept-progress-width)] max-w-full transition-width duration-100 rounded-xl bg-cyan-200"
+                                id="concept-progress" data-current-progress="{{ $progressPercentage }}"
+                                data-goal="{{ $community->goal }}"
+                                style="--concept-progress-width: {{ $progressPercentage }}%;">
                             </div>
                             <span
                                 class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 font-bold text-white">{{ Number::abbreviate($progressPercentage, 1) }}%</span>
@@ -131,6 +138,7 @@
     const amountInput = document.querySelector('#amount');
     const bottlesText = document.querySelector('#bottles');
     const weightText = document.querySelector('#weight');
+    const conceptProgress = document.querySelector('#concept-progress');
 
     // Eventlistener
 
@@ -138,6 +146,20 @@
         let amount = Number(amountInput.value);
         if (amountInput.value > 25000) amountInput.value = 10000;
         if (amountInput.value < 0) amountInput.value = 0;
+
+        if (conceptProgress) {
+            const currentProgress = Number(conceptProgress.dataset.currentProgress);
+            const goal = Number(conceptProgress.dataset.goal);
+            const enteredAmount = amountInput.value.trim() === '' ? 0 : Number(amountInput.value);
+            const projectedProgress = Number.isFinite(enteredAmount) && goal > 0
+                ? Math.min(currentProgress + (enteredAmount / goal) * 100, 100)
+                : currentProgress;
+
+            conceptProgress.style.setProperty(
+                '--concept-progress-width',
+                `${Math.max(0, projectedProgress)}%`,
+            );
+        }
 
         if (amountInput.value.trim() === '' || !Number.isFinite(amount)) {
             impactField.style.display = 'none'
