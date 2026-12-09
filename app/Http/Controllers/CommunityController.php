@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Community;
 use App\Models\CommunityUser;
 use Illuminate\Http\Request;
+use Monolog\Handler\IFTTTHandler;
 use function Laravel\Prompts\title;
 
 class CommunityController extends Controller
@@ -83,12 +84,12 @@ class CommunityController extends Controller
             }
             if ($request->filled('members-min')) {
 
-                    $allowedCommunities = CommunityUser::query()
-                        ->select('community_id')
-                        ->groupBy('community_id')
-                        ->havingRaw('COUNT(*) >= ?', [(int)$request->input('members-min')]);
+                $allowedCommunities = CommunityUser::query()
+                    ->select('community_id')
+                    ->groupBy('community_id')
+                    ->havingRaw('COUNT(*) >= ?', [(int)$request->input('members-min')]);
 
-                    $query->whereIn('id', $allowedCommunities);
+                $query->whereIn('id', $allowedCommunities);
             }
             if ($request->filled('members-max')) {
                 $allowedCommunities = CommunityUser::query()
@@ -102,5 +103,35 @@ class CommunityController extends Controller
 
         $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
         return view('community', compact('communities', 'userCommunities'));
+    }
+
+    public function create()
+    {
+        return view('community-create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'goal' => 'required|numeric|min:0',
+            'max_members' => 'nullable|numeric|min:0'
+        ]);
+
+        $community = new Community();
+        $community->name = $request->name;
+        $community->description = $request->description;
+        $community->goal = $request->goal;
+        if ($request->filled('max_members')) {
+            $community->max_members = $request->max_members;
+        }
+        $community->progress = 0;
+        $community->user_id = auth()->id();
+
+        $community->save();
+
+        $community->users()->attach(auth()->id());
+        return redirect()->route('community');
     }
 }
