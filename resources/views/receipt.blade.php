@@ -65,7 +65,7 @@
                 <dd>€{{ $donation->amount }}</dd>
 
                 <dt class=" font-semibold">Donatienummer</dt>
-                <dd>#{{ $donation->id }}</dd>
+                <dd>#e{{ $donation->id }}</dd>
                 <dt class=" font-semibold"> Signature</dt>
                 <dd class=" border-b-2 border-dotted border-black"></dd>
             </dl>

@@ -51,3 +51,4 @@ Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])-
 require __DIR__ . '/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
+Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');

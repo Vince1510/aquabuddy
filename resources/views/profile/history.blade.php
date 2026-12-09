@@ -4,6 +4,11 @@
             <div class="flex flex-col items-center justify-center gap-5">
                 <h1 class="text-2xl font-extrabold text-white">Total amount donated</h1>
                 <span class=" text-5xl text-[#A8EAF0]">€ {{$totalDonation}}</span>
+                <a href="{{ route('overview') }}">
+                    <x-primary-button class=" flex p-1 gap-1 items-center justify-center"> <img class=" h-7 p-0"
+                            src="{{ asset('printIcon.svg') }}"><span class=" w-1/2">Yearly overview</span>
+                    </x-primary-button>
+                </a>
             </div>
         </header>
         <section>
