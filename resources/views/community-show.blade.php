@@ -45,8 +45,8 @@
                             You support {{ $community['monthly_support'] }}
                         </p>
                         <p class="mt-5 text-center font-medium">Extra support</p>
-                        <a href="{{ route('donate', ['community' => $community['slug']]) }}" class="mt-5 flex w-full items-center justify-center rounded-md bg-[#00c5d8] px-4 py-3
-                                                font-semibold hover:bg-[#55dce8]">
+                        <a href="{{ route('community.donate', ['id' => $community->id]) }}" class="mt-5 flex w-full items-center justify-center rounded-md bg-[#00c5d8] px-4 py-3
+                                                            font-semibold hover:bg-[#55dce8]">
                             Support this team
                         </a>
                     @else
@@ -54,8 +54,9 @@
                             Goal <span class="float-right">€{{ number_format($community['goal'], 0, ',', '.') }}</span>
                         </p>
                         <p class="mt-5 text-center font-medium">Join this community</p>
-                        <form action="{{ route('community.join', ['id' => $community->id]) }}" method="POST" class="mt-5">
+                        <form action="{{ route('community.join') }}" method="POST" class="mt-5">
                             @csrf
+                            <input type="hidden" name="community_id" value="{{ $community->id }}">
                             <button type="submit"
                                 class="w-full rounded-md bg-[#00c5d8] px-4 py-3 font-semibold hover:bg-[#55dce8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071d33]">
                                 Join Team

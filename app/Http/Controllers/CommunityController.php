@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Community;
 use App\Models\CommunityUser;
 use Illuminate\Http\Request;
-use Monolog\Handler\IFTTTHandler;
-use function Laravel\Prompts\title;
 
 class CommunityController extends Controller
 {
@@ -20,7 +18,7 @@ class CommunityController extends Controller
 
     public function join(Request $request)
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return redirect(route('login'));
         }
 
@@ -34,14 +32,13 @@ class CommunityController extends Controller
             return redirect(route('community'));
         }
 
-        $communityUser = new CommunityUser();
+        $communityUser = new CommunityUser;
         $communityUser->user_id = auth()->id();
         $communityUser->community_id = $request['community_id'];
 
         $communityUser->save();
+
         return redirect()->back();
-
-
     }
 
     public function show(Request $request)
@@ -50,11 +47,13 @@ class CommunityController extends Controller
 
         $community = Community::findOrFail($id);
 
-        $joined = in_array($id, $request->session()->get('joined_communities', []), true);
+        $joined = auth()->check() && CommunityUser::query()
+            ->where('user_id', auth()->id())
+            ->where('community_id', $community->getKey())
+            ->exists();
 
         return view('community-show', compact('community', 'joined'));
     }
-
 
     public function search(Request $request)
     {
@@ -64,16 +63,16 @@ class CommunityController extends Controller
             'goal-min' => 'numeric|nullable',
             'goal-max' => 'numeric|nullable',
             'members-min' => 'numeric|nullable',
-            'members-max' => 'numeric|nullable'
+            'members-max' => 'numeric|nullable',
         ]);
 
         $communities = Community::where(function ($query) use ($request) {
             if ($request->filled('name')) {
-                $query->where('name', 'like', '%' . $request->name . '%');
+                $query->where('name', 'like', '%'.$request->name.'%');
             }
 
             if ($request->filled('founder')) {
-                $query->where('founder', 'like', '%' . $request->founder . '%');
+                $query->where('founder', 'like', '%'.$request->founder.'%');
             }
 
             if ($request->filled('goal-min')) {
@@ -87,7 +86,7 @@ class CommunityController extends Controller
                 $allowedCommunities = CommunityUser::query()
                     ->select('community_id')
                     ->groupBy('community_id')
-                    ->havingRaw('COUNT(*) >= ?', [(int)$request->input('members-min')]);
+                    ->havingRaw('COUNT(*) >= ?', [(int) $request->input('members-min')]);
 
                 $query->whereIn('id', $allowedCommunities);
             }
@@ -95,13 +94,14 @@ class CommunityController extends Controller
                 $allowedCommunities = CommunityUser::query()
                     ->select('community_id')
                     ->groupBy('community_id')
-                    ->havingRaw('COUNT(*) <= ?', [(int)$request->input('members-max')]);
+                    ->havingRaw('COUNT(*) <= ?', [(int) $request->input('members-max')]);
 
                 $query->whereIn('id', $allowedCommunities);
             }
         })->get();
 
         $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
+
         return view('community', compact('communities', 'userCommunities'));
     }
 
@@ -116,10 +116,10 @@ class CommunityController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'required|string',
             'goal' => 'required|numeric|min:0',
-            'max_members' => 'nullable|numeric|min:0'
+            'max_members' => 'nullable|numeric|min:0',
         ]);
 
-        $community = new Community();
+        $community = new Community;
         $community->name = $request->name;
         $community->description = $request->description;
         $community->goal = $request->goal;
@@ -132,6 +132,7 @@ class CommunityController extends Controller
         $community->save();
 
         $community->users()->attach(auth()->id());
+
         return redirect()->route('community');
     }
 }
