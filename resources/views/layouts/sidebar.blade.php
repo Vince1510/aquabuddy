@@ -41,15 +41,19 @@
         </button>
     </div>
     <nav>
+        <x-side-nav-link href="{{ route('animals') }}" :active="request()->routeIs('animals')">
+            Profile
+        </x-side-nav-link>
         {{--            <x-side-nav-link href="{{ route('account') }}" :active="request()->routeIs('account')">--}}
         {{--                Account--}}
         {{--            </x-side-nav-link>--}}
-        {{--            <x-side-nav-link href="{{ route('account/history') }}" :active="request()->routeIs('account/history')">--}}
-        {{--                Account/donation history--}}
-        {{--            </x-side-nav-link>--}}
-        <x-side-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-            Profile
+        <x-side-nav-link href="{{ route('profile.history') }}" :active="request()->routeIs('profile.history')">
+            Donation history
         </x-side-nav-link>
+        <x-side-nav-link href="{{ route('profile.edit') }}" :active="request()->routeIs('profile.edit')">
+            Edit profile
+        </x-side-nav-link>
+        
 
     </nav>
 </aside>
