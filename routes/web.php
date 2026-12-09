@@ -49,8 +49,7 @@ Route::get('/community/create', [CommunityController::class, 'create'])->name('c
 Route::post('/community/store', [CommunityController::class, 'store'])->name('community.store');
 
 Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
-Route::get('/community/{slug}', [CommunityController::class, 'show'])->name('community.show');
-Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])->name('community.demo-join');
+Route::get('/community/{id}', [CommunityController::class, 'show'])->name('community.show');
 require __DIR__ . '/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
