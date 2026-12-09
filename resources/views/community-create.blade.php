@@ -12,8 +12,18 @@
 
             <div class="flex w-full items-center gap-2 text-[#071D33]">
                 <label for="description" class="w-32 shrink-0">Description</label>
-                <textarea name="description" id="description" rows="3" class="flex-1 min-w-0"></textarea>
+                <textarea name="description" id="description" rows="3"
+                    class="flex-1 min-w-0">{{ old('description') }}</textarea>
                 @error('description')
+                {{ $message }}
+                @enderror
+            </div>
+
+            <div class="flex w-full items-center gap-2 text-[#071D33]">
+                <label for="funding_purpose" class="w-32 shrink-0">How funds will be used</label>
+                <textarea name="funding_purpose" id="funding_purpose" rows="3" required
+                    class="flex-1 min-w-0">{{ old('funding_purpose') }}</textarea>
+                @error('funding_purpose')
                 {{ $message }}
                 @enderror
             </div>
