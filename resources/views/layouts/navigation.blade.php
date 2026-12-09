@@ -1,10 +1,5 @@
-<nav x-data="{ mobileMenuOpen: false }" class="relative z-20 w-full bg-white">
-
+<nav x-data="{ mobileMenuOpen: false }" class="relative z-20 w-full bg-white print:hidden">
     <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
-
-        {{--        <div class="flex h-full items-center justify-between px-2">--}}
-        {{--        </div>--}}
-
         <div class="flex min-w-0 items-center gap-8">
 
             @unless(request()->routeIs('dashboard'))
@@ -110,36 +105,36 @@
 
 <!-- breadcrumb -->
 @php
-    $isHomePage = request()->is('/');
-    $currentPage = match (request()->route()?->getName()) {
-        'dashboard' => 'Dashboard',
-        'profile.edit' => 'Profile',
-        'community' => 'Community',
-        'contact' => 'Contact',
-        'about' => 'About us',
-        'donate' => 'Donate',
-        'login' => 'Log in',
-        'register' => 'Register',
-        'password.request', 'password.reset' => 'Reset password',
-        'verification.notice', 'verification.verify' => 'Email verification',
-        'password.confirm' => 'Confirm password',
-        default => $isHomePage ? 'Home' : str(request()->segment(1) ?? 'Page')->headline(),
-    };
+$isHomePage = request()->is('/');
+$currentPage = match (request()->route()?->getName()) {
+'dashboard' => 'Dashboard',
+'profile.edit' => 'Profile',
+'community' => 'Community',
+'contact' => 'Contact',
+'about' => 'About us',
+'donate' => 'Donate',
+'login' => 'Log in',
+'register' => 'Register',
+'password.request', 'password.reset' => 'Reset password',
+'verification.notice', 'verification.verify' => 'Email verification',
+'password.confirm' => 'Confirm password',
+default => $isHomePage ? 'Home' : str(request()->segment(1) ?? 'Page')->headline(),
+};
 @endphp
 
 
     <!-- alleen op homepage verdwijnt de breadcrumb -->
 @unless ($isHomePage)
-    <nav aria-label="Breadcrumb" class="border-t border-slate-100 bg-white px-2 py-2">
-        <ol class="flex items-center gap-2 text-sm text-[#172b40]">
-            <li>
-                <a href="{{ url('/') }}"
-                   class="rounded-sm hover:text-[#089fbd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#089fbd]">
-                    Home
-                </a>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" class="font-medium">{{ $currentPage }}</li>
-        </ol>
-    </nav>
+<nav aria-label="Breadcrumb" class="border-t border-slate-100 bg-white px-2 py-2 print:hidden">
+    <ol class="flex items-center gap-2 text-sm text-[#172b40]">
+        <li>
+            <a href="{{ url('/') }}"
+                class="rounded-sm hover:text-[#089fbd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#089fbd]">
+                Home
+            </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-medium">{{ $currentPage }}</li>
+    </ol>
+</nav>
 @endunless
