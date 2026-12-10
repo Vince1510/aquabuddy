@@ -25,18 +25,21 @@ class DonateController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'amount' => 'required|numeric|min:0|max_digits:10,2',
+        $validated = $request->validate([
+            'amount' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
             'duration' => 'required',
+            'community' => 'nullable|integer|exists:communities,id',
         ]);
 
         $userId = auth()->id();
+        $communityId = $validated['community'] ?? null;
 
-        DB::transaction(function () use ($request, $userId): void {
+        DB::transaction(function () use ($validated, $userId, $communityId): void {
             $donation = new Donation;
-            $donation->amount = $request->amount;
+            $donation->amount = $validated['amount'];
             $donation->user_id = $userId;
-            $donation->monthly = $userId !== null && $request->duration === 'monthly';
+            $donation->community_id = $communityId;
+            $donation->monthly = $userId !== null && $validated['duration'] === 'monthly';
             $donation->save();
 
             $animal = Animal::query()
@@ -48,8 +51,27 @@ class DonateController extends Controller
             if ($animal !== null) {
                 $donation->animals()->attach($animal->getKey());
             }
+
+            if ($communityId !== null) {
+                Community::query()
+                    ->whereKey($communityId)
+                    ->increment('progress', $validated['amount']);
+            }
         });
 
-        return redirect('/donate');
+        if ($communityId !== null) {
+            return redirect()->route('community.show', ['id' => $communityId]);
+        } else {
+            return redirect()
+                ->route('donate.success')
+                ->with('donationAmount', $validated['amount']);
+        }
+    }
+
+    public function success(Request $request): View
+    {
+        $amount = $request->session()->get('donationAmount');
+
+        return view('donate-success', compact('amount'));
     }
 }
