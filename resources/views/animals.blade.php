@@ -14,7 +14,7 @@
                     @foreach($Communities as $communityUser)
 
                         <a class="px-6 text-sm text-[rgb(6,33,57)] hover:text-cyan-500"
-                           href="{{ route('community.show', $communityUser->community_id) }}">
+                            href="{{ route('community.show', $communityUser->community_id) }}">
                             {{ $communityUser->community->name }}
                         </a>
                     @endforeach
@@ -22,13 +22,13 @@
             </div>
         </header>
 
-        <table class="text-black mt-2">
+        <table class="text-black mt-2 mb-5">
             <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
-            <td class="p-5 w-24 h-16"></td>
-            <td class="p-5 w-24 h-16">Species</td>
-            <td class="p-5 w-24 h-16">Quantity</td>
-            <td class="p-5 w-24 h-16">Worth</td>
-            <td class="p-5 w-24 h-16">Bottles intercepted</td>
+                <th class="p-5 w-24 h-16"></th>
+                <th class="p-5 w-24 h-16">Species</th>
+                <th class="p-5 w-24 h-16">Quantity</th>
+                <th class="p-5 w-24 h-16">Worth</th>
+                <th class="p-5 w-24 h-16">Bottles intercepted</th>
             </thead>
             @forelse ($animals as $animal)
                 <tr class="">
@@ -39,12 +39,14 @@
                     <td class="border-2 w-20 h-16 p-5">
                         <div class="flex items-center gap-5 h-full w-full">
                             <img class=" max-h-16" src="{{ asset('Bottle.svg') }}" alt="Bottle">
-                            <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640,precision: 1)  }}</span>
+                            <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640, precision: 1)  }}</span>
                         </div>
                     </td>
                 </tr>
             @empty
-                <li class=" text-black">No fish types are configured yet.</li>
+                <tr>
+                    <td colspan="5" class="p-5 text-center text-black">No animals from your donations yet.</td>
+                </tr>
             @endforelse
         </table>
     </main>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Animal;
 use App\Models\CommunityUser;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,14 +17,19 @@ class AnimalsController extends Controller
     public function index(): View
     {
         $user = Auth::user();
-        $animals = Animal::all();
-//        $donationTotal = (float)Auth::user()->donations()->sum('amount');
-//        $animals = Animal::earnedForDonationTotal($donationTotal);
-
-        $Communities = CommunityUser::with('community')
-            ->where('user_id', auth()->id())
+        $userId = Auth::id();
+        $animals = Animal::query()
+            ->whereHas('donations', function (Builder $query) use ($userId): void {
+                $query->where('user_id', $userId);
+            })
+            ->withCount(['donations as quantity' => function (Builder $query) use ($userId): void {
+                $query->where('user_id', $userId);
+            }])
             ->get();
 
+        $Communities = CommunityUser::with('community')
+            ->where('user_id', $userId)
+            ->get();
 
         return view('animals', compact('animals', 'user', 'Communities'));
     }
