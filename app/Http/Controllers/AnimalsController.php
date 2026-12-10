@@ -17,20 +17,18 @@ class AnimalsController extends Controller
     public function index(): View
     {
         $user = Auth::user();
-
-        // Haal alle dieren op en tel per dier het aantal donaties van de ingelogde gebruiker.
-        // Elk dier krijgt hierdoor een 'quantity'-attribuut met het aantal donatieregels (of 0).
-        // Let op: withCount telt het aantal records, niet de som van een eventuele aantal- of bedragkolom.
+        $userId = Auth::id();
         $animals = Animal::query()
-            ->withCount(['donations as quantity' => fn(Builder $query) => $query->where('user_id', $user->id)])
+            ->whereHas('donations', function (Builder $query) use ($userId): void {
+                $query->where('user_id', $userId);
+            })
+            ->withCount(['donations as quantity' => function (Builder $query) use ($userId): void {
+                $query->where('user_id', $userId);
+            }])
             ->get();
 
-
-        //        $donationTotal = (float)Auth::user()->donations()->sum('amount');
-        //        $animals = Animal::earnedForDonationTotal($donationTotal);
-
         $Communities = CommunityUser::with('community')
-            ->where('user_id', auth()->id())
+            ->where('user_id', $userId)
             ->get();
 
         return view('animals', compact('animals', 'user', 'Communities'));
