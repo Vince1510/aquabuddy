@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -15,10 +16,17 @@ class OceanController extends Controller
     public function index(): View
     {
         $user = Auth::user();
-        $donationTotal = $user === null ? 0 : (float) $user->donations()->sum('amount');
-        $animals = Animal::earnedForDonationTotal($donationTotal)
-            ->filter(fn (Animal $animal): bool => $animal->quantity > 0)
-            ->values();
+
+        $animals = collect();
+
+        if ($user !== null) {
+            $donationsForUser = fn(Builder $query): Builder => $query->where('user_id', $user->getKey());
+
+            $animals = Animal::query()
+                ->whereHas('donations', $donationsForUser)
+                ->withCount(['donations as quantity' => $donationsForUser])
+                ->get();
+        }
 
         return view('ocean', [
             'animals' => $animals,
