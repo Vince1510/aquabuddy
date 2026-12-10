@@ -18,7 +18,9 @@ class DonateController extends Controller
         $community = $id !== null
             ? Community::with('users')->findOrFail($id)
             : null;
-        $progressPercentage = $id !== null ? min(($community->progress / $community->goal) * 100, 100) : null;
+        $progressPercentage = $community !== null && $community->goal > 0
+            ? min(max(($community->progress / $community->goal) * 100, 0), 100)
+            : 0;
 
         return view('donate', compact('community', 'progressPercentage'));
     }

@@ -45,7 +45,7 @@ class CommunityController extends Controller
     {
         $id = $request->route('id');
 
-        $community = Community::findOrFail($id);
+        $community = Community::withCount('users')->findOrFail($id);
 
         $joined = auth()->check() && CommunityUser::query()
             ->where('user_id', auth()->id())
@@ -115,6 +115,7 @@ class CommunityController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
+            'funding_purpose' => 'required|string',
             'goal' => 'required|numeric|min:0',
             'max_members' => 'nullable|numeric|min:0',
         ]);
@@ -122,6 +123,7 @@ class CommunityController extends Controller
         $community = new Community;
         $community->name = $request->name;
         $community->description = $request->description;
+        $community->funding_purpose = $request->funding_purpose;
         $community->goal = $request->goal;
         if ($request->filled('max_members')) {
             $community->max_members = $request->max_members;
