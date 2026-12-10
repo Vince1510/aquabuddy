@@ -2,7 +2,7 @@
 
 @php
     $classes = ($active ?? false)
-    ? 'bg-gray-400'
+    ? 'bg-[#01CBE1]'
     : 'hover:border-gray-500 transition duration-150 ease-in-out';
 
 @endphp

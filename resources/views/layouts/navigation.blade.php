@@ -2,8 +2,8 @@
     <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
         <div class="flex min-w-0 items-center gap-8">
 
-            @unless(request()->routeIs('dashboard'))
-                <button type="button" @click="mobileMenuOpen = !mobileMenuOpen"
+            @if(request()->routeIs('profile.edit', 'profile.history', 'animals', 'overview', 'receipt'))
+                <button type="button" @click="$dispatch('toggle-sidebar')"
                         class="relative z-50 inline-flex items-center justify-center
                                 p-2 rounded-md text-black hover:bg-[#FFFFFF] focus:outline-none">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -13,7 +13,7 @@
                     </svg>
 
                 </button>
-            @endunless
+            @endif
 
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-1.5">
                 <x-application-logo class="h-8 w-8 object-contain"/>
@@ -105,36 +105,36 @@
 
 <!-- breadcrumb -->
 @php
-$isHomePage = request()->is('/');
-$currentPage = match (request()->route()?->getName()) {
-'dashboard' => 'Dashboard',
-'profile.edit' => 'Profile',
-'community' => 'Community',
-'contact' => 'Contact',
-'about' => 'About us',
-'donate' => 'Donate',
-'login' => 'Log in',
-'register' => 'Register',
-'password.request', 'password.reset' => 'Reset password',
-'verification.notice', 'verification.verify' => 'Email verification',
-'password.confirm' => 'Confirm password',
-default => $isHomePage ? 'Home' : str(request()->segment(1) ?? 'Page')->headline(),
-};
+    $isHomePage = request()->is('/');
+    $currentPage = match (request()->route()?->getName()) {
+    'dashboard' => 'Dashboard',
+    'profile.edit' => 'Profile',
+    'community' => 'Community',
+    'contact' => 'Contact',
+    'about' => 'About us',
+    'donate' => 'Donate',
+    'login' => 'Log in',
+    'register' => 'Register',
+    'password.request', 'password.reset' => 'Reset password',
+    'verification.notice', 'verification.verify' => 'Email verification',
+    'password.confirm' => 'Confirm password',
+    default => $isHomePage ? 'Home' : str(request()->segment(1) ?? 'Page')->headline(),
+    };
 @endphp
 
 
     <!-- alleen op homepage verdwijnt de breadcrumb -->
 @unless ($isHomePage)
-<nav aria-label="Breadcrumb" class="border-t border-slate-100 bg-white px-2 py-2 print:hidden">
-    <ol class="flex items-center gap-2 text-sm text-[#172b40]">
-        <li>
-            <a href="{{ url('/') }}"
-                class="rounded-sm hover:text-[#089fbd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#089fbd]">
-                Home
-            </a>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page" class="font-medium">{{ $currentPage }}</li>
-    </ol>
-</nav>
+    <nav aria-label="Breadcrumb" class="border-t border-slate-100 bg-white px-2 py-2 print:hidden">
+        <ol class="flex items-center gap-2 text-sm text-[#172b40]">
+            <li>
+                <a href="{{ url('/') }}"
+                   class="rounded-sm hover:text-[#089fbd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#089fbd]">
+                    Home
+                </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-medium">{{ $currentPage }}</li>
+        </ol>
+    </nav>
 @endunless

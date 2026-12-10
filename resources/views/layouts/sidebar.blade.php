@@ -22,6 +22,8 @@
 {{--       class="z-10 bg-[#A8EAF0] text-[#202B34] w-64 px-2 py-4 fixed inset-y-0 left-0 md:relative transform--}}
 {{--        overflow-y-auto transition-all ease-in-out duration-200 shadow-lg">--}}
 <aside
+    x-data="{ open: false }"
+    x-on:toggle-sidebar.window="open = !open"
     :class="{ '-translate-x-full': !open }"
     class="fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto bg-[#A8EAF0] px-2 py-4 text-[#202B34] shadow-lg transform transition-transform duration-200">
     <div class="flex items-center justify-between px-2 ">
@@ -31,7 +33,7 @@
             </a>
             <span class="text-2xl font-extrabold">AquaBuddy</span>
         </div>
-        <button type="button" @click="open = !open" class=" inline-flex p-2 justify-center items-center rounded-md text-[#] hover:bg-[#01CBE1]
+        <button type="button" @click="open = false" class=" inline-flex p-2 justify-center items-center rounded-md text-[#] hover:bg-[#01CBE1]
             focus:outline-none">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                  stroke="currentColor" class="block size-6">
@@ -53,7 +55,7 @@
         <x-side-nav-link href="{{ route('profile.edit') }}" :active="request()->routeIs('profile.edit')">
             Edit profile
         </x-side-nav-link>
-        
+
 
     </nav>
 </aside>
