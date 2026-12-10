@@ -21,7 +21,10 @@
         <h3 class=" text-xl font font-semibold">{{ $memberCount ?? "0" }}</h3>
     </div>
     <div class=" flex flex-col gap-1">
-        <h3 class=" text-[#A8EAF0] font-semibold">Goal: €{{ $goal }}</h3>
+        <h3 class="text-[#A8EAF0] font-semibold">
+            {{ Number::abbreviate($goal * 640, 1) }} bottles to clean up
+        </h3>
+        <p class="text-sm text-white/70">Fundraising target: €{{ $goal }}</p>
         <div class=" w-full h-7 bg-[rgb(6,33,57)] rounded-xl">
             <div class="h-full w-[var(--progress-width)] rounded-xl bg-[#A8EAF0]"
                 style="--progress-width: {{ $progressPercentage }}%;">
@@ -38,8 +41,10 @@
     @endif
 
     <div class=" flex justify-end">
-        <a class=" text-cyan-400 hover:text-cyan-500 hover:scale-105"
-            href="{{route('community.show', $community->id)}}">view more</a>
+        @if($community)
+            <a class="text-cyan-400 hover:text-cyan-500 hover:scale-105"
+                href="{{ route('community.show', $community->id) }}">view more</a>
+        @endif
 
     </div>
 </div>

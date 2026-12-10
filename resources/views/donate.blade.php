@@ -38,11 +38,11 @@
                         @if (Auth::check())
                             <label for="monthly"
                                 class="flex items-center justify-center
-                                                                                                                                                                                                                               w-1/2 h-20 rounded-l
-                                                                                                                                                                                                                               border-gray-300 cursor-pointer
-                                                                                                                                                                                                                               has-[:checked]:bg-[#071D33]
-                                                                                                                                                                                                                               has-[:checked]:text-white
-                                                                                                                                                                                                                               has-[:checked]:border-[#071D33]">
+                                                                                                                                                                                                                                               w-1/2 h-20 rounded-l
+                                                                                                                                                                                                                                               border-gray-300 cursor-pointer
+                                                                                                                                                                                                                                               has-[:checked]:bg-[#071D33]
+                                                                                                                                                                                                                                               has-[:checked]:text-white
+                                                                                                                                                                                                                                               has-[:checked]:border-[#071D33]">
                                 <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
                                 Monthly
                             </label>
@@ -96,23 +96,42 @@
                         </div>
                     </div>
                     <div class="w-full h-auto p-7 bg-white rounded-3xl">
-                        <h2 class=" font-extrabold text-black text-2xl mb-2">Goal</h2>
-                        <div class=" w-full flex justify-between px-2">
-                            <span>€{{ $community->progress }}</span>
-                            <span>€{{ $community->goal }}</span>
+                        <h2 class="font-extrabold text-black text-2xl">Plastic cleanup goal</h2>
+                        <div class="mb-5 mt-2 flex flex-wrap items-end justify-between gap-3">
+                            <div>
+                                <p class="text-3xl font-bold text-[#071D33]">
+                                    {{ Number::abbreviate($community->goal * 640, 1) }} bottles
+                                </p>
+                                <p class="text-sm text-gray-600">of plastic to clean up</p>
+                            </div>
+                            <p class="text-right text-sm text-gray-500">
+                                Fundraising target<br>
+                                <span class="font-semibold text-[#071D33]">€{{ $community->goal }}</span>
+                            </p>
                         </div>
-                        <div class="w-full relative h-7 bg-[rgb(6,33,57)] rounded-xl">
+                        <div class="w-full flex justify-between px-2">
+                            <span>Your contribution</span>
+                            <span>Estimated impact so far: {{ Number::abbreviate($community->progress * 640, 1) }} bottles</span>
+                        </div>
+                        <div class="w-full relative h-7 overflow-hidden bg-[rgb(6,33,57)] rounded-xl">
                             <div class="relative z-10 h-full w-[var(--progress-width)] rounded-xl bg-cyan-400"
                                 style="--progress-width: {{ $progressPercentage }}%;">
                             </div>
-                            <div class="z-0 absolute top-0 left-0 h-full w-[var(--concept-progress-width)] max-w-full transition-width duration-100 rounded-xl bg-cyan-200"
-                                id="concept-progress" data-current-progress="{{ $progressPercentage }}"
-                                data-goal="{{ $community->goal }}"
-                                style="--concept-progress-width: {{ $progressPercentage }}%;">
+                            <div id="concept-progress"
+                                aria-label="Your contribution compared with donations already received"
+                                class="absolute top-0 z-20 h-full max-w-full rounded-xl bg-cyan-200 transition-all duration-100"
+                                data-current-progress="{{ $community->progress }}" data-goal="{{ $community->goal }}"
+                                style="left: {{ $progressPercentage }}%; width: 0%;">
                             </div>
-                            <span
-                                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 font-bold text-white">{{ Number::abbreviate($progressPercentage, 1) }}%</span>
+                            <span id="contribution-percentage"
+                                class="absolute top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 font-bold text-white"
+                                style="left: {{ $progressPercentage }}%; display: none; -webkit-text-stroke: 2px black; paint-order: stroke fill;">
+                                0%
+                            </span>
                         </div>
+                        <p class="mt-2 text-right text-sm text-gray-600">
+                            €{{ $community->progress }} of €{{ $community->goal }} fundraising goal
+                        </p>
                     </div>
                     <x-modal name="members-modal">
                         <div class=" w-full h-full flex flex-col items-center gap-5 p-10">
@@ -139,6 +158,7 @@
     const bottlesText = document.querySelector('#bottles');
     const weightText = document.querySelector('#weight');
     const conceptProgress = document.querySelector('#concept-progress');
+    const contributionPercentage = document.querySelector('#contribution-percentage');
 
     // Eventlistener
 
@@ -146,19 +166,28 @@
         let amount = Number(amountInput.value);
         if (amountInput.value > 25000) amountInput.value = 10000;
         if (amountInput.value < 0) amountInput.value = 0;
+        amount = Number(amountInput.value);
 
         if (conceptProgress) {
             const currentProgress = Number(conceptProgress.dataset.currentProgress);
             const goal = Number(conceptProgress.dataset.goal);
             const enteredAmount = amountInput.value.trim() === '' ? 0 : Number(amountInput.value);
-            const projectedProgress = Number.isFinite(enteredAmount) && goal > 0
-                ? Math.min(currentProgress + (enteredAmount / goal) * 100, 100)
-                : currentProgress;
-
-            conceptProgress.style.setProperty(
-                '--concept-progress-width',
-                `${Math.max(0, projectedProgress)}%`,
+            const currentProgressPercentage = Number.isFinite(currentProgress) && goal > 0
+                ? Math.min(Math.max((currentProgress / goal) * 100, 0), 100)
+                : 0;
+            const contributionPercentageValue = Number.isFinite(enteredAmount) && goal > 0
+                ? Math.max((enteredAmount / goal) * 100, 0)
+                : 0;
+            const contributionBarWidth = Math.min(
+                contributionPercentageValue,
+                100 - currentProgressPercentage,
             );
+
+            conceptProgress.style.left = `${currentProgressPercentage}%`;
+            conceptProgress.style.width = `${contributionBarWidth}%`;
+            contributionPercentage.style.left = `${currentProgressPercentage + (contributionBarWidth / 2)}%`;
+            contributionPercentage.textContent = `${contributionPercentageValue.toFixed(1)}%`;
+            contributionPercentage.style.display = enteredAmount > 0 ? '' : 'none';
         }
 
         if (amountInput.value.trim() === '' || !Number.isFinite(amount)) {
