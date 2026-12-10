@@ -42,8 +42,12 @@
                         </a>
                     @else
                         <p class="rounded-md bg-[#00c5d8] px-3 py-2 text-sm font-semibold">
-                            Goal <span
-                                class="float-right">€{{ number_format($community->goal, 0, ',', '.') }}</span>
+                            Plastic cleanup goal <span class="float-right">
+                                {{ Number::abbreviate($community->goal * 640, 1) }} bottles
+                            </span>
+                        </p>
+                        <p class="mt-2 text-center text-xs text-[#4c4c4c]">
+                            Fundraising target: €{{ number_format($community->goal, 0, ',', '.') }}
                         </p>
                         <p class="mt-5 text-center font-medium">Join this community</p>
                         <form action="{{ route('community.join') }}" method="POST" class="mt-5">
@@ -62,7 +66,11 @@
 
     <section class="-mt-10 px-6 sm:px-10">
         <div class="mx-auto max-w-5xl rounded-3xl bg-white p-6 shadow-lg sm:p-8">
-            <h2 class="text-2xl font-bold text-[#202c35]">Goal</h2>
+            <h2 class="text-2xl font-bold text-[#202c35]">Plastic cleanup goal</h2>
+            <p class="mt-2 text-3xl font-bold text-[#202c35]">
+                {{ Number::abbreviate($community->goal * 640, 1) }} bottles
+            </p>
+            <p class="text-sm text-[#4c4c4c]">of plastic to clean up</p>
             <div class="mt-4 flex items-center gap-4">
                 <div class="h-3 flex-1 overflow-hidden rounded-full bg-[#062139]" role="progressbar"
                     aria-label="{{ $community->name }} fundraising progress" aria-valuemin="0" aria-valuemax="100"
@@ -70,10 +78,15 @@
                     <div class="h-full rounded-full bg-[#00c5d8]" style="width: {{ $progressPercentage }}%"></div>
                 </div>
                 <span
-                    class="whitespace-nowrap text-sm text-[#202c35]">€{{ number_format($community->goal, 0, ',', '.') }}</span>
+                    class="whitespace-nowrap text-sm text-[#202c35]">
+                    {{ Number::abbreviate($community->goal * 640, 1) }} bottles
+                </span>
             </div>
             <p class="mt-3 text-right text-sm text-[#4c4c4c]">
-                €{{ number_format($community->progress, 0, ',', '.') }} collected
+                {{ Number::abbreviate($community->progress * 640, 1) }} bottles cleaned
+            </p>
+            <p class="text-right text-xs text-[#4c4c4c]">
+                €{{ number_format($community->progress, 0, ',', '.') }} raised toward €{{ number_format($community->goal, 0, ',', '.') }} fundraising goal
             </p>
         </div>
     </section>

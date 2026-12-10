@@ -11,6 +11,7 @@ class ComponentsPageTest extends TestCase
         $this->get('/components')
             ->assertOk()
             ->assertSeeText('Team')
-            ->assertSeeText('Goal: €0');
+            ->assertSeeText('0.0 bottles to clean up')
+            ->assertSeeText('Fundraising target: €0');
     }
 }

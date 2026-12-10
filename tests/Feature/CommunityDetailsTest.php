@@ -33,15 +33,16 @@ class CommunityDetailsTest extends TestCase
             ->assertSee('Less')
             ->assertSee('<details', false)
             ->assertSeeText('A team protecting local sea life.')
-            ->assertSeeText('€10.000')
-            ->assertSeeText('€3.500 collected')
+            ->assertSeeText('6.4M bottles')
+            ->assertSeeText('2.2M bottles cleaned')
+            ->assertSeeText('€3.500 raised toward €10.000 fundraising goal')
             ->assertSeeText('Every contribution helps')
             ->assertSeeText('2 people working toward this goal')
             ->assertSeeText('Funds will restore coral reefs and remove ocean waste.')
             ->assertSee('Ocean Guardians community badge')
             ->assertSee(route('community'))
             ->assertSeeInOrder([
-                '€3.500 collected',
+                '2.2M bottles cleaned',
                 'About this community',
                 'A team protecting local sea life.',
                 'More',
@@ -71,5 +72,28 @@ class CommunityDetailsTest extends TestCase
             'name' => 'Reef Restorers',
             'funding_purpose' => 'Funds will be used to plant coral.',
         ]);
+    }
+
+    public function test_donate_page_layers_the_contribution_preview_over_existing_donations(): void
+    {
+        $founder = User::factory()->create();
+
+        $community = new Community;
+        $community->user_id = $founder->id;
+        $community->name = 'Ocean Guardians';
+        $community->description = 'A team protecting local sea life.';
+        $community->goal = 10000;
+        $community->progress = 3500;
+        $community->save();
+        $community->users()->attach($founder->id);
+
+        $this->get(route('community.donate', ['id' => $community->id]))
+            ->assertOk()
+            ->assertSee('data-current-progress="3500"', false)
+            ->assertSee('data-goal="10000"', false)
+            ->assertSee('id="contribution-percentage"', false)
+            ->assertSeeText('Estimated impact so far: 2.2M bottles')
+            ->assertSee('style="--progress-width: 35%;"', false)
+            ->assertSee('enteredAmount / goal', false);
     }
 }
