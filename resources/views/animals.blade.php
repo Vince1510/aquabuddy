@@ -9,7 +9,9 @@
                     watch your impact grow.</p>
             </div>
             <div class="bg-white flex flex-col gap-3 w-72 rounded-xl p-8">
-                <h1 class="bg-cyan-400 text-[rgb(6,33,57)] text-4xl font-extrabold rounded-lg px-6 py-2">Oceans</h1>
+                <h1 class="bg-cyan-400 text-[rgb(6,33,57)] text-4xl font-extrabold rounded-lg px-6 py-2">
+                    Community
+                </h1>
                 <div class="flex flex-col gap-3 max-h-[5.25rem] overflow-y-auto">
                     @foreach($Communities as $communityUser)
 
