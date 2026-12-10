@@ -1,4 +1,5 @@
 <aside
+    {{--    x-cloak--}}
     x-cloak
     x-data="{ open: false }"
     x-on:toggle-sidebar.window="open = !open"
