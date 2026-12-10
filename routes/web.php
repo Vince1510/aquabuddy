@@ -6,6 +6,7 @@ use App\Http\Controllers\DonateController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\OceanController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,6 +36,7 @@ Route::get('/about', function () {
 })->name('about');
 
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
+Route::get('/donate/success', [DonateController::class, 'success'])->name('donate.success');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
@@ -42,7 +44,15 @@ Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')-
 
 require __DIR__.'/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
+Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
+Route::get('/community/create', [CommunityController::class, 'create'])->name('community.create');
+Route::post('/community/store', [CommunityController::class, 'store'])->name('community.store');
+
 Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
-Route::get('/community/{slug}', [CommunityController::class, 'show'])->name('community.show');
-Route::post('/community/{slug}/join', [CommunityController::class, 'joinDemo'])->name('community.demo-join');
+Route::get('/community/{id}', [CommunityController::class, 'show'])->name('community.show');
+Route::get('/community/{id?}/donate', [DonateController::class, 'index'])->name('community.donate');
+
 require __DIR__.'/auth.php';
+
+Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
+Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');

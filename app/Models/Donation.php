@@ -4,15 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Donation extends Model
 {
     protected $fillable = ['amount', 'user_id', 'duration'];
 
-    public function animals(): HasMany
+    public function animals(): BelongsToMany
     {
-        return $this->hasMany(Animal::class);
+        return $this->belongsToMany(Animal::class);
     }
 
     public function user(): BelongsTo
