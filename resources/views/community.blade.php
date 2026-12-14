@@ -12,10 +12,10 @@
                     <x-search name="name" value="{{ request('name') }}"></x-search>
                 </form>
                 <button type="button" x-data="" x-on:click="$dispatch('open-modal', 'search-modal')">
-                    <img src="{{ asset('filtericon.svg') }}" alt="" class="h-5 w-5">
+                    <img src="{{ asset('filtericon.svg') }}" alt="modal close button" class="h-5 w-5">
                 </button>
             </div>
-            
+
             <a href="{{ route('community.create') }}">
                 <x-primary-button>
                     Create new community
