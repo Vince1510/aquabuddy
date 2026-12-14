@@ -52,6 +52,7 @@ Route::post('/community/join', [CommunityController::class, 'join'])->name('comm
 Route::get('/community/{id}', [CommunityController::class, 'show'])->name('community.show');
 Route::get('/community/{id}/ocean', [OceanController::class, 'community'])->name('community.ocean');
 Route::get('/community/{id?}/donate', [DonateController::class, 'index'])->name('community.donate');
+Route::get('/community/{id?}/{referred}', [CommunityController::class, 'show'])->name('community.referred');
 
 require __DIR__ . '/auth.php';
 
