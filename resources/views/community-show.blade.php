@@ -16,16 +16,14 @@
                 <div role="img" aria-label="{{ $community->name }} community badge"
                     class="mx-auto flex h-48 w-48 items-center justify-center rounded-full border-8 border-[#a2e8ef] bg-gradient-to-br from-[#a2e8ef] via-[#00aebe] to-[#08789b] text-[#062139] shadow-xl sm:h-64 sm:w-64">
                     <svg class="h-24 w-24 sm:h-32 sm:w-32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-                        <<<<<<< HEAD <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z"
-                            stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
-                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
-                            stroke-width="5" stroke-linecap="round" />
-                        =======
                         <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
                             stroke-width="5" stroke-linejoin="round" />
                         <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
                             stroke-width="5" stroke-linecap="round" />
-                        >>>>>>> 833a84a0ecfac743769fbeef5344a5f9c57ceae9
+                        <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
+                            stroke-width="5" stroke-linejoin="round" />
+                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
+                            stroke-width="5" stroke-linecap="round" />
                     </svg>
                 </div>
 
