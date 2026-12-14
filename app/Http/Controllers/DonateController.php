@@ -77,11 +77,13 @@ class DonateController extends Controller
         }
     }
 
-    public function success(Request $request)
+    public function success(Request $request): View
     {
         $amount = $request->session()->get('donationAmount');
         $animalId = $request->session()->get('animalId');
-        $animal = Animal::where('id', $animalId)->firstOrFail();
+        $animal = $animalId === null
+            ? null
+            : Animal::query()->findOrFail($animalId);
 
         return view('donate-success', compact('amount', 'animal'));
     }
