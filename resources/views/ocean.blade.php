@@ -19,8 +19,20 @@
             @endfor
         @empty
             <div class="absolute inset-x-6 top-1/2 z-[1] mx-auto max-w-md -translate-y-1/2 text-center">
-                <p class="text-lg font-semibold">Donate to earn your first fish.</p>
-                <a href="{{ route('donate') }}"
+                <p class="text-lg font-semibold">
+                    @if (isset($community))
+                        Donate to fill {{ $community->name }}'s ocean.
+                    @else
+                        Donate to earn your first fish.
+                    @endif
+                </p>
+                <a href="
+                            @if (isset($community))
+                                {{ route('community.donate', $community->id) }}
+                            @else
+                                {{ route('donate') }}
+                            @endif
+                             "
                     class="mt-4 inline-flex rounded-md bg-cyan-300 px-5 py-3 font-semibold text-slate-900 hover:bg-cyan-200">
                     Donate now
                 </a>
