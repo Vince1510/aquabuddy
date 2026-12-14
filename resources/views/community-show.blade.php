@@ -166,7 +166,7 @@
                  class="w-full rounded-lg object-cover">
         </div>
     </section>
-    @if($referredBy)
+    @if($referredBy && !$joined)
         <x-modal name="referred-modal" :show="true" class="bg-black text-white">
             <div class="bg-[#071D33] p-4 flex justify-between gap-4">
                 <div>
