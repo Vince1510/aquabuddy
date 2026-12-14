@@ -24,36 +24,32 @@
             </div>
         </header>
 
-        <table class="text-black mt-2">
+        <table class="text-black mt-2 mb-5">
             <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
-                <tr>
-                    <th scope="col" class="p-5 w-24 h-16 text-left"></th>
-                    <th scope="col" class="p-5 w-24 h-16 text-left">Species</th>
-                    <th scope="col" class="p-5 w-24 h-16 text-left">Quantity</th>
-                    <th scope="col" class="p-5 w-24 h-16 text-left">Worth</th>
-                    <th scope="col" class="p-5 w-24 h-16 text-left">Bottles intercepted</th>
-                </tr>
+                <th class="p-5 w-24 h-16"></th>
+                <th class="p-5 w-24 h-16">Species</th>
+                <th class="p-5 w-24 h-16">Quantity</th>
+                <th class="p-5 w-24 h-16">Worth</th>
+                <th class="p-5 w-24 h-16">Bottles intercepted</th>
             </thead>
-            <tbody>
-                @forelse ($animals as $animal)
-                    <tr>
-                        <td class="border-2 w-20 h-16 p-5"><img src="{{ asset($animal->image) }}" alt=""></td>
-                        <td class="border-2 w-20 h-16 p-5">{{ $animal->name }}</td>
-                        <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
-                        <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
-                        <td class="border-2 w-20 h-16 p-5">
-                            <div class="flex items-center gap-5 h-full w-full">
-                                <img class=" max-h-16" src="{{ asset('Bottle.svg') }}" alt="Bottle">
-                                <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640, precision: 1)  }}</span>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="border-2 p-5 text-black">No fish types are configured yet.</td>
-                    </tr>
-                @endforelse
-            </tbody>
+            @forelse ($animals as $animal)
+                <tr class="">
+                    <td class="border-2 w-20 h-16 p-5"><img src="{{ asset($animal->image) }}" alt=""></td>
+                    <td class="border-2 w-20 h-16 p-5">{{ $animal->name }}</td>
+                    <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
+                    <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
+                    <td class="border-2 w-20 h-16 p-5">
+                        <div class="flex items-center gap-5 h-full w-full">
+                            <img class=" max-h-16" src="{{ asset('Bottle.svg') }}" alt="Bottle">
+                            <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640, precision: 1)  }}</span>
+                        </div>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5" class="p-5 text-center text-black">No animals from your donations yet.</td>
+                </tr>
+            @endforelse
         </table>
     </main>
 </x-app-layout>
