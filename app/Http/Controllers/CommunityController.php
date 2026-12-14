@@ -54,9 +54,16 @@ class CommunityController extends Controller
                 ->exists();
 
         $referredById = $request->query('user') ?? $request->route('referred');
-        $referredBy = $referredById !== null
-            ? User::query()->find($referredById)
-            : null;
+        $idInCommunity = CommunityUser::where('user_id', $referredById)
+            ->where('community_id', $community->id)->exists();
+
+        $referredBy = null;
+        if ($idInCommunity) {
+            $referredBy = $referredById !== null
+                ? User::query()->find($referredById)
+                : null;
+        }
+
 
         return view('community-show', compact('community', 'joined', 'referredBy'));
     }
@@ -113,11 +120,17 @@ class CommunityController extends Controller
 
     public function create()
     {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
         return view('community-create');
     }
 
     public function store(Request $request)
     {
+        if (!auth()->check()) {
+            return redirect(route('login'));
+        }
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
