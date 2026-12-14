@@ -1,0 +1,57 @@
+<x-app-layout class="">
+    <div class="h-[100vh] px-6 py-12 flex flex-col items-center bg-[#071D33] gap-4">
+        <h1 class="text-4xl font-bold text-center text-white">Create New Community</h1>
+        <x-form action="{{ route('community.store') }}" maxWidth="max-w-6xl">
+            <div class="flex w-full items-center gap-2">
+                <label for="name" class="w-32 shrink-0 text-[#071D33]">Name</label>
+                <input type="text" name="name" id="name" class="flex-1 min-w-0">
+                @error('name')
+                {{ $message }}
+                @enderror
+            </div>
+
+            <div class="flex w-full items-center gap-2 text-[#071D33]">
+                <label for="description" class="w-32 shrink-0">Description</label>
+                <textarea name="description" id="description" rows="3"
+                    class="flex-1 min-w-0">{{ old('description') }}</textarea>
+                @error('description')
+                {{ $message }}
+                @enderror
+            </div>
+
+            <div class="flex w-full items-center gap-2 text-[#071D33]">
+                <label for="funding_purpose" class="w-32 shrink-0">How funds will be used</label>
+                <textarea name="funding_purpose" id="funding_purpose" rows="3" required
+                    class="flex-1 min-w-0">{{ old('funding_purpose') }}</textarea>
+                @error('funding_purpose')
+                {{ $message }}
+                @enderror
+            </div>
+
+            <div class="flex w-full items-center gap-2 text-[#071D33]">
+                <label for="goal" class="w-32 shrink-0">Goal</label>
+                <input type="number" name="goal" id="goal" class="flex-1 min-w-0">
+                @error('goal')
+                {{ $message }}
+                @enderror
+            </div>
+
+            <div class="flex w-full items-center gap-2 text-[#071D33]">
+                <label for="max_members" class="w-32 shrink-0">Max Members</label>
+                <input type="number" name="max_members" id="max_members" class="flex-1 min-w-0">
+                @error('max_members')
+                {{ $message }}
+                @enderror
+            </div>
+
+            <x-primary-button>
+                Create Community
+            </x-primary-button>
+        </x-form>
+        <form action=" {{route('community')}}" class="w-full max-w-6xl">
+            <x-secondary-button type="submit">
+                Cancel
+            </x-secondary-button>
+        </form>
+    </div>
+</x-app-layout>
