@@ -38,11 +38,11 @@
                         @if (Auth::check())
                             <label for="monthly"
                                 class="flex items-center justify-center
-                                                                                                                                                                                                                                               w-1/2 h-20 rounded-l
-                                                                                                                                                                                                                                               border-gray-300 cursor-pointer
-                                                                                                                                                                                                                                               has-[:checked]:bg-[#071D33]
-                                                                                                                                                                                                                                               has-[:checked]:text-white
-                                                                                                                                                                                                                                               has-[:checked]:border-[#071D33]">
+                                                                                                                                                                                                                                                   w-1/2 h-20 rounded-l
+                                                                                                                                                                                                                                                   border-gray-300 cursor-pointer
+                                                                                                                                                                                                                                                   has-[:checked]:bg-[#071D33]
+                                                                                                                                                                                                                                                   has-[:checked]:text-white
+                                                                                                                                                                                                                                                   has-[:checked]:border-[#071D33]">
                                 <input type="radio" id="monthly" name="duration" value="monthly" class="sr-only">
                                 Monthly
                             </label>
@@ -111,7 +111,8 @@
                         </div>
                         <div class="w-full flex justify-between px-2">
                             <span>Your contribution</span>
-                            <span>Estimated impact so far: {{ Number::abbreviate($community->progress * 640, 1) }} bottles</span>
+                            <span>Estimated impact so far: {{ Number::abbreviate($community->progress * 640, 1) }}
+                                bottles</span>
                         </div>
                         <div class="w-full relative h-7 overflow-hidden bg-[rgb(6,33,57)] rounded-xl">
                             <div class="relative z-10 h-full w-[var(--progress-width)] rounded-xl bg-cyan-400"
@@ -164,7 +165,7 @@
 
     amountInput.addEventListener('input', () => {
         let amount = Number(amountInput.value);
-        if (amountInput.value > 25000) amountInput.value = 10000;
+        if (amountInput.value > 10000) amountInput.value = 10000;
         if (amountInput.value < 0) amountInput.value = 0;
         amount = Number(amountInput.value);
 

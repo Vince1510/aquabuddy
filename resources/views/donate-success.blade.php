@@ -8,4 +8,15 @@
             </p>
         @endif
     </div>
+    @if ($animal)
+        <div class='mx-auto max-w-xl px-6 py-16 text-center flex flex-col gap-5 bg-[rgb(6,33,57)]'>
+            <h1 class=" text-cyan-400 text-3xl font-extrabold">You collected a {{ $animal->name }}!</h1>
+            <div class=" flex-1 flex items-center justify-center">
+                <img class=" w-52" src="{{ asset($animal->image) }}" alt="{{ $animal->name }}">
+            </div>
+            <a class=" underline font-semibold text-cyan-400 hover:text-cyan-200 mt-5" href="{{ route('animals') }}">View
+                your
+                profile</a>
+        </div>
+    @endif
 </x-app-layout>
