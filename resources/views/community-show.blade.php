@@ -109,16 +109,14 @@
                 class="inline-flex cursor-pointer list-none items-center gap-2 rounded font-semibold text-[#08789b] hover:text-[#062139] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08789b]">
                 <span class="group-open:hidden">More</span>
                 <span class="hidden group-open:inline">Less</span>
-                <<<<<<< HEAD <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20"
-                    fill="currentColor" aria-hidden="true">
-                    =======
-                    <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20"
-                        fill="currentColor" aria-hidden="true">
-                        >>>>>>> 833a84a0ecfac743769fbeef5344a5f9c57ceae9
-                        <path fill-rule="evenodd"
-                            d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"
-                            clip-rule="evenodd" />
-                    </svg>
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"
+                    aria-hidden="true"></svg>
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"
+                    aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"
+                        clip-rule="evenodd" />
+                </svg>
             </summary>
             <div class="mt-3 max-w-3xl space-y-3 leading-relaxed text-[#4c4c4c]">
                 <p>
