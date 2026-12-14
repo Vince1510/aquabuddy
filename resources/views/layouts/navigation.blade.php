@@ -20,10 +20,11 @@
                 <span class="text-base font-bold tracking-tight text-[#0b2238]">AquaBuddy</span>
             </a>
 
-            <div class="hidden items-center gap-7 md:flex">
+            <div class="hidden items-center gap-3 md:flex lg:gap-7">
                 <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
                 <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
                 <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
+                <a href="{{ route('animals') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Profile</a>
             </div>
         </div>
 
@@ -37,36 +38,12 @@
             </button>
 
             @auth
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button type="button" aria-label="Account"
-                                class="flex h-7 w-7 items-center justify-center rounded-full bg-[#e5e5e5] text-[#777] hover:bg-[#d8d8d8]">
-                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"
-                                 fill="currentColor"
-                                 aria-hidden="true">
-                                <circle cx="20" cy="13" r="9"/>
-                                <path d="M4 37a16 16 0 0 1 32 0H4Z"/>
-                            </svg>
-                        </button>
-                    </x-slot>
-
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('animals')">Profile</x-dropdown-link>
-                        <x-dropdown-link :href="route('profile.edit')">Account</x-dropdown-link>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <x-dropdown-link :href="route('logout')"
-                                             onclick="event.preventDefault(); this.closest('form').submit();">
-                                Log Out
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-sm text-[#172b40] hover:text-[#089fbd]">Log out</button>
+                </form>
             @else
-                <a href="{{ route('login') }}" aria-label="Log in"
-                   class="flex h-7 w-7 items-center justify-center rounded-full bg-[#e5e5e5]">
-                    <img src="{{ asset('profile.svg') }}" alt="" class="h-6 w-6">
-                </a>
+                <a href="{{ route('login') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Log in</a>
             @endauth
 
             <button type="button" aria-label="Notifications" class="text-[#484848] hover:text-[#089fbd]">
@@ -99,6 +76,15 @@
             <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
             <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
             <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
+            <a href="{{ route('animals') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Profile</a>
+            @auth
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-left text-sm text-[#172b40] hover:text-[#089fbd]">Log out</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Log in</a>
+            @endauth
             <a href="{{ route('donate') }}" class="text-sm font-bold text-[#089fbd]">Donate Now</a>
         </div>
     </div>
