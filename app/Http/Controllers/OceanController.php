@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Animal;
+use App\Models\Community;
+use App\Models\Donation;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -31,6 +33,23 @@ class OceanController extends Controller
         return view('ocean', [
             'animals' => $animals,
         ]);
+    }
+
+    public function community(Request $request): View
+    {
+        $communityId = $request->route('id');
+
+        $community = Community::where('id', $communityId)->firstOrFail();
+
+        $donationsForCommunity = fn(Builder $query): Builder =>
+        $query->where('community_id', $communityId);
+
+        $animals = Animal::query()
+            ->whereHas('donations', $donationsForCommunity)
+            ->withCount(['donations as quantity' => $donationsForCommunity])
+            ->get();
+
+        return view('ocean', compact('animals', 'community'));
     }
 
     /**
