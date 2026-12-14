@@ -68,11 +68,11 @@ class CommunityController extends Controller
 
         $communities = Community::where(function ($query) use ($request) {
             if ($request->filled('name')) {
-                $query->where('name', 'like', '%'.$request->name.'%');
+                $query->where('name', 'like', '%' . $request->name . '%');
             }
 
             if ($request->filled('founder')) {
-                $query->where('founder', 'like', '%'.$request->founder.'%');
+                $query->where('founder', 'like', '%' . $request->founder . '%');
             }
 
             if ($request->filled('goal-min')) {

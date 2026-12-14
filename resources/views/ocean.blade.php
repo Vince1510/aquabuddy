@@ -1,10 +1,16 @@
 <x-app-layout>
     <section
         class="relative isolate min-h-[calc(100dvh_-_84px)] overflow-hidden bg-cover bg-center bg-no-repeat text-white"
-        style="background-image: linear-gradient(rgba(6, 33, 57, 0.18), rgba(6, 33, 57, 0.18)), url('{{ asset('background-ocean.png') }}')"
+        style="background-image: linear-gradient(rgba(232, 235, 237, 0.18), rgba(6, 33, 57, 0.18)), url('{{ asset('background-ocean.png') }}')"
         data-ocean aria-label="Animated ocean">
         <div class="relative z-[3] w-full pt-8 text-center">
-            <h1 class="text-6xl font-extrabold text-black">Your ocean</h1>
+            <h1 class="text-6xl font-extrabold text-black">
+                @if (isset($community->name))
+                    {{ $community->name }}'s ocean
+                @else
+                    Your ocean
+                @endif
+            </h1>
         </div>
         @forelse ($animals as $animal)
             @for ($fishNumber = 0; $fishNumber < $animal->quantity; $fishNumber++)

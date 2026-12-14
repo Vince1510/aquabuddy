@@ -42,7 +42,7 @@ Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.s
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
 Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
 Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
 Route::get('/community/create', [CommunityController::class, 'create'])->name('community.create');
@@ -50,9 +50,10 @@ Route::post('/community/store', [CommunityController::class, 'store'])->name('co
 
 Route::post('/community/join', [CommunityController::class, 'join'])->name('community.join');
 Route::get('/community/{id}', [CommunityController::class, 'show'])->name('community.show');
+Route::get('/community/{id}/ocean', [OceanController::class, 'community'])->name('community.ocean');
 Route::get('/community/{id?}/donate', [DonateController::class, 'index'])->name('community.donate');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
 Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');
