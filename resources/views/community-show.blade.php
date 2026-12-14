@@ -168,16 +168,20 @@
     </section>
     @if($referredBy && !$joined)
         <x-modal name="referred-modal" :show="true" class="bg-black text-white">
-            <div class="bg-[#071D33] p-4 flex justify-between gap-4">
-                <div>
-                    <h3 class="text-[#A8EAF0]">Referred by {{ $referredBy->name }}</h3>
-                    <p class="text-[#A8EAF0]">Join this community to support {{ $referredBy->name }}'s efforts.</p>
+            <div class="bg-[#071D33] p-4 flex flex-col justify-between gap-4">
+                <div class="w-full flex justify-between gap-4">
+                    <div>
+                        <h3 class="text-[#A8EAF0]">Referred by {{ $referredBy->name }}</h3>
+                        <p class="text-[#A8EAF0]">Join this community to support {{ $referredBy->name }}'s efforts.</p>
+                    </div>
+
+                    <button type="button" x-data="" x-on:click="$dispatch('close-modal', 'referred-modal')"
+                            class="text-[#A8EAF0] text-5xl">
+                        X
+                    </button>
                 </div>
 
-                <button type="button" x-data="" x-on:click="$dispatch('close-modal', 'referred-modal')"
-                        class="text-[#A8EAF0] text-5xl">
-                    X
-                </button>
+                <img src=" {{ asset('ocean-hero.png') }} " alt="">
             </div>
 
 
