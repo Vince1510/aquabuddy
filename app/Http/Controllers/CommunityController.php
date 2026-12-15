@@ -54,9 +54,9 @@ class CommunityController extends Controller
         }
 
         $joined = auth()->check() && CommunityUser::query()
-                ->where('user_id', auth()->id())
-                ->where('community_id', $community->getKey())
-                ->exists();
+            ->where('user_id', auth()->id())
+            ->where('community_id', $community->getKey())
+            ->exists();
 
         $referredById = $request->query('user') ?? $request->route('referred');
         $idInCommunity = CommunityUser::where('user_id', $referredById)
@@ -68,9 +68,9 @@ class CommunityController extends Controller
                 ? User::query()->find($referredById)
                 : null;
         }
+        $lastPost = $community->posts()->latest()->first();
 
-
-        return view('community-show', compact('community', 'joined', 'referredBy'));
+        return view('community-show', compact('community', 'joined', 'referredBy', 'lastPost'));
     }
 
     public function search(Request $request)
