@@ -4,7 +4,7 @@
             ? min(max(($community->progress / $community->goal) * 100, 0), 100)
             : 0;
     @endphp
-
+    @vite(['resources/js/community-show.js'])
     <section class="bg-[#062139] px-6 pb-20 pt-10 text-white sm:px-10 sm:pb-24 sm:pt-14">
         <div class="mx-auto max-w-6xl">
             <a href="{{ route('community') }}"
@@ -13,14 +13,17 @@
             </a>
 
             <div class="mt-8 grid items-center gap-8 md:grid-cols-[minmax(12rem,0.8fr)_1.2fr_18rem] md:gap-10">
-                <div
-                    role="img" aria-label="{{ $community->name }} community badge"
+                <div role="img" aria-label="{{ $community->name }} community badge"
                     class="mx-auto flex h-48 w-48 items-center justify-center rounded-full border-8 border-[#a2e8ef] bg-gradient-to-br from-[#a2e8ef] via-[#00aebe] to-[#08789b] text-[#062139] shadow-xl sm:h-64 sm:w-64">
                     <svg class="h-24 w-24 sm:h-32 sm:w-32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-                        <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z"
-                            stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
-                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0"
-                            stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                        <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
+                            stroke-width="5" stroke-linejoin="round" />
+                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
+                            stroke-width="5" stroke-linecap="round" />
+                        <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
+                            stroke-width="5" stroke-linejoin="round" />
+                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
+                            stroke-width="5" stroke-linecap="round" />
                     </svg>
                 </div>
 
@@ -40,6 +43,11 @@
                             class="mt-5 flex w-full items-center justify-center rounded-md bg-[#00c5d8] px-4 py-3 font-semibold hover:bg-[#55dce8]">
                             Support this team
                         </a>
+                        {{-- <x-secondary-button class="mt-5 rounded-md">--}}
+                            {{-- <img src="{{ asset('ShareIcon.svg') }}" alt="Share">--}}
+                            {{-- </x-secondary-button>--}}
+                        <img src="{{ asset('ShareIcon.svg') }}" alt="Share" id="share-button"
+                            data-user-id="{{ auth()->id() }}" class="max-h-10 mt-4 hover:cursor-pointer">
                     @else
                         <p class="rounded-md bg-[#00c5d8] px-3 py-2 text-sm font-semibold">
                             Plastic cleanup goal <span class="float-right">
@@ -77,8 +85,7 @@
                     aria-valuenow="{{ (int) $progressPercentage }}">
                     <div class="h-full rounded-full bg-[#00c5d8]" style="width: {{ $progressPercentage }}%"></div>
                 </div>
-                <span
-                    class="whitespace-nowrap text-sm text-[#202c35]">
+                <span class="whitespace-nowrap text-sm text-[#202c35]">
                     {{ Number::abbreviate($community->goal * 640, 1) }} bottles
                 </span>
             </div>
@@ -86,7 +93,8 @@
                 {{ Number::abbreviate($community->progress * 640, 1) }} bottles cleaned
             </p>
             <p class="text-right text-xs text-[#4c4c4c]">
-                €{{ number_format($community->progress, 0, ',', '.') }} raised toward €{{ number_format($community->goal, 0, ',', '.') }} fundraising goal
+                €{{ number_format($community->progress, 0, ',', '.') }} raised toward
+                €{{ number_format($community->goal, 0, ',', '.') }} fundraising goal
             </p>
         </div>
     </section>
@@ -94,15 +102,17 @@
     <section class="mx-auto max-w-5xl px-6 pt-10 sm:px-10">
         <h2 class="text-2xl font-bold text-[#202c35]">About this community</h2>
         <p class="mt-3 leading-relaxed text-[#4c4c4c]">
-            {{ $community->description ?: $community->name.' brings people together to protect the ocean and make a difference.' }}
+            {{ $community->description ?: $community->name . ' brings people together to protect the ocean and make a difference.' }}
         </p>
         <details class="group mt-3">
             <summary
                 class="inline-flex cursor-pointer list-none items-center gap-2 rounded font-semibold text-[#08789b] hover:text-[#062139] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08789b]">
                 <span class="group-open:hidden">More</span>
                 <span class="hidden group-open:inline">Less</span>
-                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20"
-                    fill="currentColor" aria-hidden="true">
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"
+                    aria-hidden="true"></svg>
+                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"
+                    aria-hidden="true">
                     <path fill-rule="evenodd"
                         d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"
                         clip-rule="evenodd" />
@@ -110,11 +120,14 @@
             </summary>
             <div class="mt-3 max-w-3xl space-y-3 leading-relaxed text-[#4c4c4c]">
                 <p>
-                    {{ $community->name }} brings together people who care about the ocean and want to create lasting change.
-                    Each member contributes in their own way, and the community celebrates every step toward its shared goal.
+                    {{ $community->name }} brings together people who care about the ocean and want to create lasting
+                    change.
+                    Each member contributes in their own way, and the community celebrates every step toward its shared
+                    goal.
                 </p>
                 <p>
-                    With continued support, the team can turn its shared commitment into meaningful action. Every contribution
+                    With continued support, the team can turn its shared commitment into meaningful action. Every
+                    contribution
                     helps {{ $community->name }} move closer to its goal and inspires more people to take part.
                 </p>
             </div>
@@ -150,8 +163,8 @@
                 <h2 class="text-2xl font-bold text-[#202c35]">Team ocean</h2>
                 <p class="mt-3 text-[#4c4c4c]">Donate to grow your ocean and celebrate the progress you make
                     together.</p>
-                <a href="{{ route('ocean') }}"
-                    class="mt-5 inline-flex rounded-md bg-[#00c5d8] px-5 py-3 font-semibold text-[#071d33] hover:bg-[#55dce8]">
+                <a href="{{ route('community.ocean', $community->id) }}" class="mt-5 inline-flex rounded-md bg-[#00c5d8] px-5 py-3 font-semibold text-[#071d33]
+                    hover:bg-[#55dce8]">
                     Visit your ocean
                 </a>
             </div>
@@ -159,4 +172,25 @@
                 class="w-full rounded-lg object-cover">
         </div>
     </section>
+    @if($referredBy && !$joined)
+        <x-modal name="referred-modal" :show="true" class="bg-black text-white">
+            <div class="bg-[#071D33] p-4 flex flex-col justify-between gap-4">
+                <div class="w-full flex justify-between gap-4">
+                    <div>
+                        <h3 class="text-[#A8EAF0]">Referred by {{ $referredBy->name }}</h3>
+                        <p class="text-[#A8EAF0]">Join this community to support {{ $referredBy->name }}'s efforts.</p>
+                    </div>
+
+                    <button type="button" x-data="" x-on:click="$dispatch('close-modal', 'referred-modal')"
+                        class="text-[#A8EAF0] text-5xl">
+                        X
+                    </button>
+                </div>
+
+                <img src=" {{ asset('ocean-hero.png') }} " alt="">
+            </div>
+
+
+        </x-modal>
+    @endif
 </x-app-layout>

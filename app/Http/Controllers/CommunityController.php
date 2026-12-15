@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Community;
 use App\Models\CommunityUser;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class CommunityController extends Controller
@@ -18,7 +19,7 @@ class CommunityController extends Controller
 
     public function join(Request $request)
     {
-        if (! auth()->check()) {
+        if (!auth()->check()) {
             return redirect(route('login'));
         }
 
@@ -48,11 +49,23 @@ class CommunityController extends Controller
         $community = Community::withCount('users')->findOrFail($id);
 
         $joined = auth()->check() && CommunityUser::query()
-            ->where('user_id', auth()->id())
-            ->where('community_id', $community->getKey())
-            ->exists();
+                ->where('user_id', auth()->id())
+                ->where('community_id', $community->getKey())
+                ->exists();
 
-        return view('community-show', compact('community', 'joined'));
+        $referredById = $request->query('user') ?? $request->route('referred');
+        $idInCommunity = CommunityUser::where('user_id', $referredById)
+            ->where('community_id', $community->id)->exists();
+
+        $referredBy = null;
+        if ($idInCommunity) {
+            $referredBy = $referredById !== null
+                ? User::query()->find($referredById)
+                : null;
+        }
+
+
+        return view('community-show', compact('community', 'joined', 'referredBy'));
     }
 
     public function search(Request $request)
@@ -68,11 +81,11 @@ class CommunityController extends Controller
 
         $communities = Community::where(function ($query) use ($request) {
             if ($request->filled('name')) {
-                $query->where('name', 'like', '%'.$request->name.'%');
+                $query->where('name', 'like', '%' . $request->name . '%');
             }
 
             if ($request->filled('founder')) {
-                $query->where('founder', 'like', '%'.$request->founder.'%');
+                $query->where('founder', 'like', '%' . $request->founder . '%');
             }
 
             if ($request->filled('goal-min')) {
@@ -86,7 +99,7 @@ class CommunityController extends Controller
                 $allowedCommunities = CommunityUser::query()
                     ->select('community_id')
                     ->groupBy('community_id')
-                    ->havingRaw('COUNT(*) >= ?', [(int) $request->input('members-min')]);
+                    ->havingRaw('COUNT(*) >= ?', [(int)$request->input('members-min')]);
 
                 $query->whereIn('id', $allowedCommunities);
             }
@@ -94,7 +107,7 @@ class CommunityController extends Controller
                 $allowedCommunities = CommunityUser::query()
                     ->select('community_id')
                     ->groupBy('community_id')
-                    ->havingRaw('COUNT(*) <= ?', [(int) $request->input('members-max')]);
+                    ->havingRaw('COUNT(*) <= ?', [(int)$request->input('members-max')]);
 
                 $query->whereIn('id', $allowedCommunities);
             }
@@ -107,11 +120,17 @@ class CommunityController extends Controller
 
     public function create()
     {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
         return view('community-create');
     }
 
     public function store(Request $request)
     {
+        if (!auth()->check()) {
+            return redirect(route('login'));
+        }
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
