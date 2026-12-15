@@ -137,6 +137,7 @@ class CommunityController extends Controller
             'funding_purpose' => 'required|string',
             'goal' => 'required|numeric|min:0',
             'max_members' => 'nullable|numeric|min:0',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $community = new Community;
@@ -149,6 +150,7 @@ class CommunityController extends Controller
         }
         $community->progress = 0;
         $community->user_id = auth()->id();
+        $community->image = $request->file('image')->store('posts', 'public');
 
         $community->save();
 
