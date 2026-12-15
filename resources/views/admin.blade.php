@@ -5,34 +5,38 @@
         </h2>
     </x-slot>
 
-    <section class="mx-auto bg-[#071d33] text-white min-h-screen">
-        <ol>
-            <li class="grid grid-cols-7 gap-4 border-b-2 py-3 font-bold">
-                <p>Id</p>
-                <p>Name</p>
-                <p>Founder</p>
-                <p>Created</p>
-                <p>Updated</p>
-                <p>More details</p>
-                <p>Reviewed</p>
-            </li>
-            @foreach($communities as $community)
-
-                <li class="grid grid-cols-7 gap-4 border-b-2 py-3">
-                    <p>{{ $community->id }}</p>
-                    <p>{{ $community->name }}</p>
-                    <p>{{ $community->user_id }}</p>
-                    <p>{{ $community->created_at }}</p>
-                    <p>{{ $community->updated_at }}</p>
-                    <a href="{{ route('community.show', $community->id) }}"
-                       class="text-blue-500 hover:underline">View</a>
-                    @if($community->is_reviewed)
-                        <a href="{{ route('admin.ban', $community->id) }}" class="text-red-500 hover:underline">Ban</a>
-                    @else
-                        <a href="{{ route('admin.approve', $community->id) }}" class="text-green-500 hover:underline">Approve</a>
-                    @endif
+    <section class="mx-auto bg-[#071d33] text-white border-b-2 py-4">
+        <div class="mx-auto max-w-6xl">
+            <ol>
+                <li class="grid grid-cols-7 gap-4 border-b-2 py-3 font-bold">
+                    <p>Id</p>
+                    <p>Name</p>
+                    <p>Founder</p>
+                    <p>Created</p>
+                    <p>Updated</p>
+                    <p>More details</p>
+                    <p>Reviewed</p>
                 </li>
-            @endforeach
-        </ol>
+                @foreach($communities as $community)
+
+                    <li class="grid grid-cols-7 gap-4 border-b-2 py-3">
+                        <p>{{ $community->id }}</p>
+                        <p>{{ $community->name }}</p>
+                        <p>{{ $community->user_id }}</p>
+                        <p>{{ $community->created_at }}</p>
+                        <p>{{ $community->updated_at }}</p>
+                        <a href="{{ route('community.show', $community->id) }}"
+                           class="text-blue-500 hover:underline">View</a>
+                        @if($community->is_reviewed)
+                            <a href="{{ route('admin.ban', $community->id) }}"
+                               class="text-red-500 hover:underline">Ban</a>
+                        @else
+                            <a href="{{ route('admin.approve', $community->id) }}"
+                               class="text-green-500 hover:underline">Approve</a>
+                        @endif
+                    </li>
+                @endforeach
+            </ol>
+        </div>
     </section>
 </x-app-layout>

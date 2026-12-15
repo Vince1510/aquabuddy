@@ -47,9 +47,11 @@ class CommunityController extends Controller
     public function show(Request $request)
     {
         $id = $request->route('id');
-
-        $community = Community::withCount('users')->where('is_reviewed', true)->findOrFail($id);
-
+        if (auth()->check() && auth()->user()->role > 0) {
+            $community = Community::withCount('users')->findOrFail($id);
+        } else {
+            $community = Community::withCount('users')->where('is_reviewed', true)->findOrFail($id);
+        }
 
         $joined = auth()->check() && CommunityUser::query()
                 ->where('user_id', auth()->id())
