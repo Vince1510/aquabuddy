@@ -1,0 +1,16 @@
+<x-app-layout>
+    <div class="absolute top-0 left-0 p-5 flex">
+        <a class=" rounded-full bg-gray-500 py-2 px-5 text-white hover:bg-gray-400 hover:scale-105 transition duration-100"
+            href="{{ route('community.posts', $post->community->id) }}">&#x2190; back</a>
+    </div>
+    <section class=" flex items-center justify-center h-full">
+        <div
+            class=" relative flex flex-col gap-5 p-10 rounded-xl mt-10 w-2/3 bg-[#062139] text-cyan-200 border-2 border-cyan-300">
+            <div class=" flex flex-col gap-2">
+                <h1 class="font-extrabold text-5xl text-cyan-400">{{ $post->title }}</h1>
+                <h2 class=" text-gray-300 font-light">By {{ $post->user->name }} in {{ $post->community->name }}</h2>
+            </div>
+            <p>{{ $post->content }}</p>
+        </div>
+    </section>
+</x-app-layout>

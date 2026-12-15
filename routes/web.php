@@ -5,6 +5,7 @@ use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\OceanController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,13 @@ Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.s
 
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
 Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
+
+Route::get('/community/{id}/posts', [PostController::class, 'index'])->name('community.posts');
+Route::get('/community/{id}/posts/create', [PostController::class, 'create'])->name('community.posts.create');
+Route::post('/community/{id}/posts/store', [PostController::class, 'store'])->name('posts.store');
+Route::get('/community/{id}/posts/{postId}', [PostController::class, 'show'])->name('community.posts.show');
+Route::delete('/community/{id}/posts/{postId}/delete', [PostController::class, 'destroy'])->name('community.posts.delete');
+
 
 require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');

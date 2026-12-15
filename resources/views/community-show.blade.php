@@ -98,8 +98,22 @@
             </p>
         </div>
     </section>
-
     <section class="mx-auto max-w-5xl px-6 pt-10 sm:px-10">
+        <h2 class="text-2xl font-bold text-[#202c35] mb-0">Latest post</h2>
+        @if (empty($lastPost))
+            <p>There are no posts yet.</p>
+        @else
+            <x-post-card :post="$lastPost"></x-post-card>
+        @endif
+        <div class=" flex items-center text-center gap-2 mt-2 mb-5">
+            @if(!empty($lastPost))<a class="" href="{{ route('community.posts', $community->id) }}"><x-secondary-button
+            class="px-2">view more</x-secondary-button></a>@endif
+            @if (Auth::id() === $community->user_id)
+                <a href="{{ route('community.posts.create', $community->id) }}"><x-primary-button class="px-2">New
+                        post</x-primary-button></a>
+            @endif
+        </div>
+
         <h2 class="text-2xl font-bold text-[#202c35]">About this community</h2>
         <p class="mt-3 leading-relaxed text-[#4c4c4c]">
             {{ $community->description ?: $community->name . ' brings people together to protect the ocean and make a difference.' }}
