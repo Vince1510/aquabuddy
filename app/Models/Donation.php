@@ -8,7 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Donation extends Model
 {
-    protected $fillable = ['amount', 'user_id', 'duration'];
+    protected $fillable = [
+        'amount',
+        'user_id',
+        'community_id',
+        'monthly',
+        'subscription_status',
+    ];
 
     public function animals(): BelongsToMany
     {
