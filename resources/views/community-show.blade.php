@@ -45,9 +45,7 @@
                            class="mt-5 flex w-full items-center justify-center rounded-md bg-[#00c5d8] px-4 py-3 font-semibold hover:bg-[#55dce8]">
                             Support this team
                         </a>
-                        {{-- <x-secondary-button class="mt-5 rounded-md">--}}
-                        {{-- <img src="{{ asset('ShareIcon.svg') }}" alt="Share">--}}
-                        {{-- </x-secondary-button>--}}
+
                         <img src="{{ asset('ShareIcon.svg') }}" alt="Share" id="share-button"
                              data-user-id="{{ auth()->id() }}" class="max-h-10 mt-4 hover:cursor-pointer">
                     @else
