@@ -11,7 +11,7 @@ class CommunityController extends Controller
 {
     public function index()
     {
-        $communities = Community::all();
+        $communities = Community::where('is_reviewed', true)->get();
         $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
 
         return view('community', compact('communities', 'userCommunities'));
@@ -27,7 +27,9 @@ class CommunityController extends Controller
             'community_id' => 'required|numeric',
         ]);
 
-        Community::findOrFail($request['community_id']);
+        if (!Community::where('id', $request['community_id'])->where('is_reviewed', true)->exists()) {
+            return redirect(route('community'));
+        }
 
         if (CommunityUser::where('user_id', auth()->id())->where('community_id', $request['community_id'])->exists()) {
             return redirect(route('community'));
@@ -46,7 +48,8 @@ class CommunityController extends Controller
     {
         $id = $request->route('id');
 
-        $community = Community::withCount('users')->findOrFail($id);
+        $community = Community::withCount('users')->where('is_reviewed', true)->findOrFail($id);
+
 
         $joined = auth()->check() && CommunityUser::query()
                 ->where('user_id', auth()->id())
@@ -111,6 +114,7 @@ class CommunityController extends Controller
 
                 $query->whereIn('id', $allowedCommunities);
             }
+            $query->where('is_reviewed', true);
         })->get();
 
         $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
@@ -151,6 +155,7 @@ class CommunityController extends Controller
         $community->progress = 0;
         $community->user_id = auth()->id();
         $community->image = $request->file('image')->store('posts', 'public');
+        $community->is_reviewed = false;
 
         $community->save();
 
