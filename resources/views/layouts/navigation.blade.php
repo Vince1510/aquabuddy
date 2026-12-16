@@ -1,20 +1,18 @@
 <nav x-data="{ mobileMenuOpen: false }" class="relative z-20 w-full bg-white print:hidden">
     <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
         <div class="flex min-w-0 items-center gap-8">
-
-            @if(request()->routeIs('profile.edit', 'profile.history', 'animals', 'overview', 'receipt'))
+            @auth
                 <button type="button" @click="$dispatch('toggle-sidebar')"
-                        class="relative z-50 inline-flex items-center justify-center
-                                p-2 rounded-md text-black hover:bg-[#FFFFFF] focus:outline-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                         stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                        class="relative z-50 flex items-center justify-center h-7 w-7 rounded-full bg-[#e5e5e5]
+                                 text-[#777] hover:bg-[#d8d8d8] focus:outline-none">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"
+                         fill="currentColor"
+                         aria-hidden="true">
+                        <circle cx="20" cy="13" r="9"/>
+                        <path d="M4 37a16 16 0 0 1 32 0H4Z"/>
                     </svg>
-
                 </button>
-            @endif
-
+            @endauth
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-1.5">
                 <x-application-logo class="h-8 w-8 object-contain"/>
                 <span class="text-base font-bold tracking-tight text-[#0b2238]">AquaBuddy</span>
@@ -139,3 +137,7 @@
         </ol>
     </nav>
 @endunless
+
+@auth
+    @include('layouts.sidebar')
+@endauth

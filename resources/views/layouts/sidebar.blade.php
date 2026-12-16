@@ -2,7 +2,9 @@
     x-cloak
     x-data="{ open: false }"
     x-on:toggle-sidebar.window="open = !open"
-    :class="{ '-translate-x-full': !open }"
+    {{--    :class="{ '-translate-x-full': !open }"--}}
+    :style="{ transform: open ? 'translateX(0)' : 'translateX(-100%)' }"
+    style="transform: translateX(-100%)"
     class="fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto bg-[#A8EAF0] px-2 py-4 text-[#202B34] shadow-lg transform transition-transform duration-200">
     <div class="flex items-center justify-between px-2 ">
         <div class=" flex items-center space-x-2">
