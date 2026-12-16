@@ -123,7 +123,7 @@
             <div
                 class="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-2 md:items-center md:gap-16 md:px-10 md:py-16">
                 <div class="bg-[#f1f6f7] px-8 py-8 text-center">
-                    <img src="{{ asset('bigFish.png') }}" alt="A colorful blue and red betta fish"
+                    <img src="{{ asset('animals/orca.png') }}" alt="A colorful blue and red betta fish"
                         class="mx-auto h-40 w-full object-contain sm:h-48">
                     <p class="mt-4 font-semibold">A little world worth coming back to.</p>
                 </div>
