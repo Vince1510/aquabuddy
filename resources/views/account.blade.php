@@ -13,10 +13,10 @@
                     Communities
                 </h1>
                 <div class="flex flex-col gap-3 max-h-[5.25rem] overflow-y-auto">
-                    @foreach($Communities as $communityUser)
+                    @foreach($communities as $communityUser)
 
                         <a class="px-6 text-sm text-[rgb(6,33,57)] hover:text-cyan-500"
-                           href="{{ route('community.show', $communityUser->community_id) }}">
+                            href="{{ route('community.show', $communityUser->community_id) }}">
                             {{ $communityUser->community->name }}
                         </a>
                     @endforeach
@@ -26,11 +26,11 @@
 
         <table class="text-black mt-2 mb-5">
             <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
-            <th class="p-5 w-24 h-16"></th>
-            <th class="p-5 w-24 h-16">Species</th>
-            <th class="p-5 w-24 h-16">Quantity</th>
-            <th class="p-5 w-24 h-16">Worth</th>
-            <th class="p-5 w-24 h-16">Bottles intercepted</th>
+                <th class="p-5 w-24 h-16"></th>
+                <th class="p-5 w-24 h-16">Species</th>
+                <th class="p-5 w-24 h-16">Quantity</th>
+                <th class="p-5 w-24 h-16">Worth</th>
+                <th class="p-5 w-24 h-16">Bottles intercepted</th>
             </thead>
             @forelse ($animals as $animal)
                 <tr class="">
