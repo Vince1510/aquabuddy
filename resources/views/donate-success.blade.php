@@ -7,6 +7,11 @@
                 Your donation of <strong>€{{ number_format((float) $amount, 2) }}</strong> was successful.
             </p>
         @endif
+        @if ($community !== null)
+            <p class="mt-4 text-lg text-gray-700">
+                thanks from {{ $community->name }}!
+            </p>
+        @endif
     </div>
     @if ($animal)
         <div class='mx-auto max-w-xl px-6 py-16 text-center flex flex-col gap-5 bg-[rgb(6,33,57)]'>
@@ -17,6 +22,10 @@
             <a class=" underline font-semibold text-cyan-400 hover:text-cyan-200 mt-5" href="{{ route('animals') }}">View
                 your
                 profile</a>
+            @if ($community)
+                <a class=" underline font-semibold text-cyan-400 hover:text-cyan-200 mt-5"
+                    href="{{ route('community.show', $community->id) }}">community</a>
+            @endif
         </div>
     @endif
 </x-app-layout>

@@ -65,26 +65,30 @@ class DonateController extends Controller
             return $animalId;
         });
 
-        if ($communityId !== null) {
-            return redirect()->route('community.show', ['id' => $communityId]);
-        } else {
-            return redirect()
-                ->route('donate.success')
-                ->with([
-                    'donationAmount' => $validated['amount'],
-                    'animalId' => $animalId,
-                ]);
-        }
+
+        return redirect()
+            ->route('donate.success')
+            ->with([
+                'donationAmount' => $validated['amount'],
+                'animalId' => $animalId,
+                'community' => $communityId,
+            ]);
     }
 
     public function success(Request $request): View
     {
+        $communityId = $request->session()->get('community');
+        $community = $communityId === null
+            ? null
+            : $community = Community::whereKey($communityId)->firstOrFail();
+
+
         $amount = $request->session()->get('donationAmount');
         $animalId = $request->session()->get('animalId');
         $animal = $animalId === null
             ? null
             : Animal::query()->findOrFail($animalId);
 
-        return view('donate-success', compact('amount', 'animal'));
+        return view('donate-success', compact('amount', 'animal', 'community'));
     }
 }
