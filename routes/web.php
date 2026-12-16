@@ -30,6 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/account', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/account/history', [HistoryController::class, 'index'])->name('profile.history');
     Route::get('/account/subscription', [SubscriptionController::class, 'index'])->name('profile.subscription');
+    Route::get('/account/subscription/{donation}/cancel', [SubscriptionController::class, 'confirmCancellation'])
+        ->name('profile.subscription.cancel.confirm');
+    Route::post('/account/subscription/{donation}/cancel', [SubscriptionController::class, 'cancel'])
+        ->name('profile.subscription.cancel');
 });
 
 Route::get('/contact', function () {
@@ -52,8 +56,7 @@ Route::post('/community/{id}/posts/store', [PostController::class, 'store'])->na
 Route::get('/community/{id}/posts/{postId}', [PostController::class, 'show'])->name('community.posts.show');
 Route::delete('/community/{id}/posts/{postId}/delete', [PostController::class, 'destroy'])->name('community.posts.delete');
 
-
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
 Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
 Route::get('/community/create', [CommunityController::class, 'create'])->name('community.create');
@@ -65,7 +68,7 @@ Route::get('/community/{id}/ocean', [OceanController::class, 'community'])->name
 Route::get('/community/{id?}/donate', [DonateController::class, 'index'])->name('community.donate');
 Route::get('/community/{id?}/{referred}', [CommunityController::class, 'show'])->name('community.referred');
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
 Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');
