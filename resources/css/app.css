@@ -1,3 +1,53 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --interaction-duration: 200ms;
+    --interaction-hover-opacity: 0.85;
+    --interaction-active-opacity: 0.8;
+    --focus-ring-width: 0.125rem;
+    --focus-ring-offset: 0.125rem;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+    transition: all var(--interaction-duration) ease;
+}
+
+a:hover,
+button:hover,
+input[type='button']:hover,
+input[type='submit']:hover {
+    opacity: var(--interaction-hover-opacity);
+}
+
+input:not([type='button']):not([type='submit']):not([type='hidden']):hover,
+select:hover,
+textarea:hover {
+    border-color: theme('colors.brand.cyan');
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: var(--focus-ring-width) solid theme('colors.brand.cyan');
+    outline-offset: var(--focus-ring-offset);
+}
+
+a:active,
+button:active,
+input:active,
+select:active,
+textarea:active {
+    opacity: var(--interaction-active-opacity);
+}

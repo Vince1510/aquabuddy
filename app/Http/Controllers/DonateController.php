@@ -36,7 +36,7 @@ class DonateController extends Controller
         $userId = auth()->id();
         $communityId = $validated['community'] ?? null;
 
-        DB::transaction(function () use ($validated, $userId, $communityId): void {
+        $animalId = DB::transaction(function () use ($validated, $userId, $communityId): ?int {
             $donation = new Donation;
             $donation->amount = $validated['amount'];
             $donation->user_id = $userId;
@@ -50,8 +50,10 @@ class DonateController extends Controller
                 ->orderBy('id')
                 ->first();
 
-            if ($animal !== null) {
-                $donation->animals()->attach($animal->getKey());
+            $animalId = $animal === null ? null : (int) $animal->getKey();
+
+            if ($animalId !== null) {
+                $donation->animals()->attach($animalId);
             }
 
             if ($communityId !== null) {
@@ -59,21 +61,34 @@ class DonateController extends Controller
                     ->whereKey($communityId)
                     ->increment('progress', $validated['amount']);
             }
+
+            return $animalId;
         });
 
-        if ($communityId !== null) {
-            return redirect()->route('community.show', ['id' => $communityId]);
-        } else {
-            return redirect()
-                ->route('donate.success')
-                ->with('donationAmount', $validated['amount']);
-        }
+
+        return redirect()
+            ->route('donate.success')
+            ->with([
+                'donationAmount' => $validated['amount'],
+                'animalId' => $animalId,
+                'community' => $communityId,
+            ]);
     }
 
     public function success(Request $request): View
     {
-        $amount = $request->session()->get('donationAmount');
+        $communityId = $request->session()->get('community');
+        $community = $communityId === null
+            ? null
+            : $community = Community::whereKey($communityId)->firstOrFail();
 
-        return view('donate-success', compact('amount'));
+
+        $amount = $request->session()->get('donationAmount');
+        $animalId = $request->session()->get('animalId');
+        $animal = $animalId === null
+            ? null
+            : Animal::query()->findOrFail($animalId);
+
+        return view('donate-success', compact('amount', 'animal', 'community'));
     }
 }
