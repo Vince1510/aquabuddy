@@ -104,7 +104,7 @@ class AnimalsSeeder extends Seeder
                 'image' => 'animals/manta.png',
             ],
             [
-                'name' => ' Squid',
+                'name' => 'Squid',
                 'value' => 29,
                 'image' => 'animals/squid.png',
             ],
