@@ -1,6 +1,6 @@
 <section class="flex flex-1 flex-col">
     <header>
-        <h2 class="text-2xl font-extrabold text-blue-950">
+        <h2 class="text-2xl font-extrabold text-brand-navy">
             Profile Information
         </h2>
 
@@ -45,7 +45,7 @@
                     <p class="text-sm mt-2 text-gray-800">
                         Your email address is unverified.
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="rounded-md text-sm text-gray-600 underline hover:text-gray-900">
                             Click here to re-send the verification email.
                         </button>
                     </p>
