@@ -1,4 +1,12 @@
 <x-app-layout>
+    @if (session('success'))
+        <div role="status" class="mx-auto max-w-6xl px-6 pt-6 sm:px-10">
+            <p class="rounded-md border border-green-200 bg-green-50 p-4 text-green-900">
+                {{ session('success') }}
+            </p>
+        </div>
+    @endif
+
     <section class="bg-[#062139] px-6 py-12 text-white sm:px-10 sm:py-16">
         <div class="mx-auto max-w-6xl gap-4 flex flex-col">
             <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#a2e8ef]">Find your goal</p>

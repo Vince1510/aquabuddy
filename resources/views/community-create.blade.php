@@ -52,6 +52,17 @@
                 {{ $message }}
                 @enderror
             </div>
+            <div class="flex w-full items-center gap-2">
+                <label for="profile_image" class="w-32 shrink-0 text-[#071D33]">Profile photo</label>
+                <div class="flex flex-col gap-1">
+                    <input type="file" name="profile_image" id="profile_image" accept="image/jpeg,image/png,image/gif,image/webp"
+                           class="text-[#071D33]">
+                    <span class="text-sm text-gray-600">Optional. JPG, PNG, GIF or WEBP, up to 2 MB.</span>
+                    @error('profile_image')
+                    <span class="text-sm text-red-600">{{ $message }}</span>
+                    @enderror
+                </div>
+            </div>
             <x-primary-button>
                 Create Community
             </x-primary-button>

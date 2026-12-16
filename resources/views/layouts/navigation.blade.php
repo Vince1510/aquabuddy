@@ -48,13 +48,21 @@
                 </svg>
             </button>
 
-            <button type="button" aria-label="Notifications" class="text-[#484848] hover:text-[#089fbd]">
+            <a href="{{ route('notifications.index') }}" aria-label="Notifications"
+               class="relative text-[#484848] hover:text-[#089fbd]">
                 <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="currentColor"
                      aria-hidden="true">
                     <path
                         d="M14 2a3 3 0 0 0-3 3v.7C7.2 7 5 10 5 14v6l-2 3v1h22v-1l-2-3v-6c0-4-2.2-7-6-8.3V5a3 3 0 0 0-3-3Zm-3.5 23a3.5 3.5 0 0 0 7 0h-7Z"/>
                 </svg>
-            </button>
+                @if ($unreadNotificationsCount > 0)
+                    <span aria-hidden="true"
+                          class="absolute -right-2 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white">
+                        {{ $unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount }}
+                    </span>
+                    <span class="sr-only">{{ $unreadNotificationsCount }} unread notifications</span>
+                @endif
+            </a>
 
             <a href="{{ route('donate') }}"
                class="hidden items-center rounded-sm bg-[#062139] px-5 py-2 text-sm font-bold text-[#a2e8ef] hover:bg-[#0b304d] sm:inline-flex">

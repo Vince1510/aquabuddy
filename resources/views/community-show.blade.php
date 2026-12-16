@@ -16,17 +16,22 @@
 
             <div class="mt-8 grid items-center gap-8 md:grid-cols-[minmax(12rem,0.8fr)_1.2fr_18rem] md:gap-10">
                 <div role="img" aria-label="{{ $community->name }} community badge"
-                    class="mx-auto flex h-48 w-48 items-center justify-center rounded-full border-8 border-[#a2e8ef] bg-gradient-to-br from-[#a2e8ef] via-[#00aebe] to-[#08789b] text-[#062139] shadow-xl sm:h-64 sm:w-64">
-                    <svg class="h-24 w-24 sm:h-32 sm:w-32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-                        <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
-                            stroke-width="5" stroke-linejoin="round" />
-                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
-                            stroke-width="5" stroke-linecap="round" />
-                        <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
-                            stroke-width="5" stroke-linejoin="round" />
-                        <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
-                            stroke-width="5" stroke-linecap="round" />
-                    </svg>
+                    class="relative mx-auto flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border-8 border-[#a2e8ef] bg-gradient-to-br from-[#a2e8ef] via-[#00aebe] to-[#08789b] text-[#062139] shadow-xl sm:h-64 sm:w-64">
+                    @if ($community->profile_image)
+                        <img src="{{ asset('storage/' . $community->profile_image) }}" alt=""
+                             class="absolute inset-0 h-full w-full object-cover">
+                    @else
+                        <svg class="h-24 w-24 sm:h-32 sm:w-32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                            <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
+                                stroke-width="5" stroke-linejoin="round" />
+                            <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
+                                stroke-width="5" stroke-linecap="round" />
+                            <path d="M48 9 78 20v23c0 20-12 34-30 44C30 77 18 63 18 43V20L48 9Z" stroke="currentColor"
+                                stroke-width="5" stroke-linejoin="round" />
+                            <path d="M27 43c7-5 13 5 21 0s14 5 21 0M28 57c7-5 13 5 21 0s14 5 21 0" stroke="currentColor"
+                                stroke-width="5" stroke-linecap="round" />
+                        </svg>
+                    @endif
                 </div>
 
                 <div class="bg-[#062139] p-2 rounded-md max-w-fit">
@@ -45,6 +50,14 @@
                             class="mt-5 flex w-full items-center justify-center rounded-md bg-[#00c5d8] px-4 py-3 font-semibold hover:bg-[#55dce8]">
                             Support this team
                         </a>
+                        <form action="{{ route('community.leave') }}" method="POST" class="mt-3">
+                            @csrf
+                            <input type="hidden" name="community_id" value="{{ $community->id }}">
+                            <button type="submit"
+                                class="w-full rounded-md border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">
+                                Leave this community
+                            </button>
+                        </form>
 
                         <img src="{{ asset('ShareIcon.svg') }}" alt="Share" id="share-button"
                             data-user-id="{{ auth()->id() }}" class="max-h-10 mt-4 hover:cursor-pointer">

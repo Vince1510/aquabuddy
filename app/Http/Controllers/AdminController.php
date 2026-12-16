@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Community;
-use App\Models\Donation;
-use Illuminate\Http\Request;
+use App\Models\User;
+use App\Notifications\CommunityApproved;
 
 class AdminController extends Controller
 {
@@ -15,6 +15,7 @@ class AdminController extends Controller
         }
 
         $communities = Community::all();
+
         return view('admin', compact('communities'));
     }
 
@@ -25,8 +26,15 @@ class AdminController extends Controller
         }
 
         $community = Community::where('id', $id)->firstOrFail();
+        $wasPending = ! $community->is_reviewed;
         $community->is_reviewed = true;
         $community->save();
+
+        if ($wasPending) {
+            User::query()->findOrFail($community->user_id)->notify(
+                new CommunityApproved((int) $community->getKey(), $community->name),
+            );
+        }
 
         return redirect()->route('admin');
     }
@@ -51,13 +59,7 @@ class AdminController extends Controller
         }
 
         $community = Community::where('id', $id)->firstOrFail();
-        $donationsBelongingToCommunity = Donation::where('community_id', $community->id)->get();
-
-        if ($donationsBelongingToCommunity->isEmpty()) {
-            return redirect()->route('admin');
-        }
         $community->delete();
-
 
         return redirect()->route('admin');
     }
