@@ -19,7 +19,7 @@
             <div class=" flex-1 flex items-center justify-center">
                 <img class=" w-52" src="{{ asset($animal->image) }}" alt="{{ $animal->name }}">
             </div>
-            <a class=" underline font-semibold text-cyan-400 hover:text-cyan-200 mt-5" href="{{ route('animals') }}">View
+            <a class=" underline font-semibold text-cyan-400 hover:text-cyan-200 mt-5" href="{{ route('profile') }}">View
                 your
                 profile</a>
             @if ($community)
