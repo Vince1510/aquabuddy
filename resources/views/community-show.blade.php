@@ -8,9 +8,9 @@
     <section
         style="background-image: url('{{ asset('storage/' . $community->image) }}'); height: 100%; background-size: cover; background-position: center;"
         class=" px-6 pb-20 pt-10 text-white sm:px-10 sm:pb-24 sm:pt-14">
-        <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-6xl ">
             <a href="{{ route('community') }}"
-               class="inline-flex items-center gap-2 text-sm font-semibold text-[#a2e8ef] hover:text-white">
+               class="inline-flex items-center gap-2 text-sm font-semibold text-[#a2e8ef] hover:text-white bg-[#062139] p-2 rounded-md">
                 <span aria-hidden="true">←</span> All communities
             </a>
 
@@ -29,7 +29,7 @@
                     </svg>
                 </div>
 
-                <div>
+                <div class="bg-[#062139] p-2 rounded-md ">
                     <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#a2e8ef]">Community</p>
                     <h1 class="mt-2 text-4xl font-bold tracking-tight text-[#00c5d8] sm:text-5xl">
                         {{ $community->name }}
@@ -106,11 +106,19 @@
             <x-post-card :post="$lastPost"></x-post-card>
         @endif
         <div class=" flex items-center text-center gap-2 mt-2 mb-5">
-            @if(!empty($lastPost))<a class="" href="{{ route('community.posts', $community->id) }}"><x-secondary-button
-            class="px-2">view more</x-secondary-button></a>@endif
+            @if(!empty($lastPost))
+                <a class="" href="{{ route('community.posts', $community->id) }}">
+                    <x-secondary-button
+                        class="px-2">view more
+                    </x-secondary-button>
+                </a>
+            @endif
             @if (Auth::id() === $community->user_id)
-                <a href="{{ route('community.posts.create', $community->id) }}"><x-primary-button class="px-2">New
-                        post</x-primary-button></a>
+                <a href="{{ route('community.posts.create', $community->id) }}">
+                    <x-primary-button class="px-2">New
+                        post
+                    </x-primary-button>
+                </a>
             @endif
         </div>
 
