@@ -36,8 +36,6 @@
         <x-side-nav-link href="{{ route('profile.edit') }}" :active="request()->routeIs('profile.edit')">
             Edit profile
         </x-side-nav-link>
-
-
     </nav>
 </aside>
 
