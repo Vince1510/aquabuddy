@@ -49,9 +49,9 @@ class CommunityController extends Controller
         $community = Community::withCount('users')->findOrFail($id);
 
         $joined = auth()->check() && CommunityUser::query()
-                ->where('user_id', auth()->id())
-                ->where('community_id', $community->getKey())
-                ->exists();
+            ->where('user_id', auth()->id())
+            ->where('community_id', $community->getKey())
+            ->exists();
 
         $referredById = $request->query('user') ?? $request->route('referred');
         $idInCommunity = CommunityUser::where('user_id', $referredById)
@@ -63,9 +63,9 @@ class CommunityController extends Controller
                 ? User::query()->find($referredById)
                 : null;
         }
+        $lastPost = $community->posts()->latest()->first();
 
-
-        return view('community-show', compact('community', 'joined', 'referredBy'));
+        return view('community-show', compact('community', 'joined', 'referredBy', 'lastPost'));
     }
 
     public function search(Request $request)
@@ -137,6 +137,7 @@ class CommunityController extends Controller
             'funding_purpose' => 'required|string',
             'goal' => 'required|numeric|min:0',
             'max_members' => 'nullable|numeric|min:0',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $community = new Community;
@@ -149,6 +150,7 @@ class CommunityController extends Controller
         }
         $community->progress = 0;
         $community->user_id = auth()->id();
+        $community->image = $request->file('image')->store('posts', 'public');
 
         $community->save();
 
