@@ -29,7 +29,7 @@
                     </svg>
                 </div>
 
-                <div class="bg-[#062139] p-2 rounded-md ">
+                <div class="bg-[#062139] p-2 rounded-md max-w-fit">
                     <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#a2e8ef]">Community</p>
                     <h1 class="mt-2 text-4xl font-bold tracking-tight text-[#00c5d8] sm:text-5xl">
                         {{ $community->name }}
