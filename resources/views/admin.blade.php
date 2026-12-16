@@ -8,7 +8,7 @@
     <section class="mx-auto bg-[#071d33] text-white border-b-2 py-4">
         <div class="mx-auto max-w-6xl">
             <ol>
-                <li class="grid grid-cols-7 gap-4 border-b-2 py-3 font-bold">
+                <li class="grid grid-cols-8 gap-4 border-b-2 py-3 font-bold">
                     <p>Id</p>
                     <p>Name</p>
                     <p>Founder</p>
@@ -16,10 +16,11 @@
                     <p>Updated</p>
                     <p>More details</p>
                     <p>Reviewed</p>
+                    <p>Delete</p>
                 </li>
                 @foreach($communities as $community)
 
-                    <li class="grid grid-cols-7 gap-4 border-b-2 py-3">
+                    <li class="grid grid-cols-8 gap-4 border-b-2 py-3">
                         <p>{{ $community->id }}</p>
                         <p>{{ $community->name }}</p>
                         <p>{{ $community->user_id }}</p>
@@ -34,6 +35,8 @@
                             <a href="{{ route('admin.approve', $community->id) }}"
                                class="text-green-500 hover:underline">Approve</a>
                         @endif
+                        <a href="{{ route('admin.delete', $community->id) }}"
+                           class="text-red-500 hover:underline">Delete</a>
                     </li>
                 @endforeach
             </ol>

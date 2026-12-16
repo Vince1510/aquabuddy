@@ -71,3 +71,4 @@ Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->
 Route::get('/admin', [AdminController::class, 'index'])->name('admin');
 Route::get('/admin/{id}/review', [AdminController::class, 'approve'])->name('admin.approve');
 Route::get('admin/{id}/ban', [AdminController::class, 'ban'])->name('admin.ban');
+Route::get('admin/{id}/delete', [AdminController::class, 'delete'])->name('admin.delete');
