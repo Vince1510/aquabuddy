@@ -5,15 +5,21 @@
         </header>
 
         <section class="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4">
+            @if (session('status') === 'subscription-cancelled')
+                <p class="rounded-lg border border-green-200 bg-green-50 p-4 text-green-800" role="status">
+                    Your subscription has been cancelled. No further automatic debits will be made.
+                </p>
+            @endif
+
             @if ($subscriptions->isEmpty())
                 <div class="rounded-lg border border-gray-200 bg-white p-8 shadow">
-                    <h2 class="text-xl font-bold text-[rgb(6,33,57)]">No active donation subscription</h2>
+                    <h2 class="text-xl font-bold text-[rgb(6,33,57)]">No donation subscriptions</h2>
                     <p class="mt-2 text-gray-600">Choose a monthly donation to create a subscription.</p>
                 </div>
             @else
                 @foreach ($subscriptions as $item)
                     @php
-                        $itemStatus = $item->subscription_status === 'paused' ? 'paused' : 'active';
+                        $itemStatus = $item->subscription_status;
                         $itemNextDebitDate = $itemStatus === 'active'
                             ? $item->created_at->copy()->addMonth()
                             : null;
@@ -31,11 +37,15 @@
 
                             @if ($itemStatus === 'active')
                                 <span class="rounded-full bg-green-100 px-4 py-2 text-sm font-bold text-green-800">
-                                    Actief
+                                    Active
+                                </span>
+                            @elseif ($itemStatus === 'paused')
+                                <span class="rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-amber-800">
+                                    Paused
                                 </span>
                             @else
-                                <span class="rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-amber-800">
-                                    Gepauzeerd
+                                <span class="rounded-full bg-gray-100 px-4 py-2 text-sm font-bold text-gray-700">
+                                    Stopped
                                 </span>
                             @endif
                         </div>
@@ -50,6 +60,13 @@
                                 <p class="mt-2 text-xl font-bold text-gray-500">Niet gepland</p>
                             @endif
                         </div>
+
+                        @if ($itemStatus !== 'cancelled')
+                            <a href="{{ route('profile.subscription.cancel.confirm', $item) }}"
+                                class="inline-flex w-fit items-center rounded-md bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
+                                Cancel subscription
+                            </a>
+                        @endif
                     </article>
                 @endforeach
             @endif
