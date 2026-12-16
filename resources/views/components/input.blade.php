@@ -1,4 +1,5 @@
 @props(['name', 'type' => 'text', 'value' => null])
+
 <input {{ $attributes->merge([
     'type' => $type,
     'id' => $name,

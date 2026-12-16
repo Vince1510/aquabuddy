@@ -11,7 +11,7 @@ class CommunityController extends Controller
 {
     public function index()
     {
-        $communities = Community::all();
+        $communities = Community::where('is_reviewed', true)->get();
         $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
 
         return view('community', compact('communities', 'userCommunities'));
@@ -27,7 +27,9 @@ class CommunityController extends Controller
             'community_id' => 'required|numeric',
         ]);
 
-        Community::findOrFail($request['community_id']);
+        if (!Community::where('id', $request['community_id'])->where('is_reviewed', true)->exists()) {
+            return redirect(route('community'));
+        }
 
         if (CommunityUser::where('user_id', auth()->id())->where('community_id', $request['community_id'])->exists()) {
             return redirect(route('community'));
@@ -45,13 +47,16 @@ class CommunityController extends Controller
     public function show(Request $request)
     {
         $id = $request->route('id');
-
-        $community = Community::withCount('users')->findOrFail($id);
+        if (auth()->check() && auth()->user()->role > 0) {
+            $community = Community::withCount('users')->findOrFail($id);
+        } else {
+            $community = Community::withCount('users')->where('is_reviewed', true)->findOrFail($id);
+        }
 
         $joined = auth()->check() && CommunityUser::query()
-                ->where('user_id', auth()->id())
-                ->where('community_id', $community->getKey())
-                ->exists();
+            ->where('user_id', auth()->id())
+            ->where('community_id', $community->getKey())
+            ->exists();
 
         $referredById = $request->query('user') ?? $request->route('referred');
         $idInCommunity = CommunityUser::where('user_id', $referredById)
@@ -63,9 +68,9 @@ class CommunityController extends Controller
                 ? User::query()->find($referredById)
                 : null;
         }
+        $lastPost = $community->posts()->latest()->first();
 
-
-        return view('community-show', compact('community', 'joined', 'referredBy'));
+        return view('community-show', compact('community', 'joined', 'referredBy', 'lastPost'));
     }
 
     public function search(Request $request)
@@ -111,6 +116,7 @@ class CommunityController extends Controller
 
                 $query->whereIn('id', $allowedCommunities);
             }
+            $query->where('is_reviewed', true);
         })->get();
 
         $userCommunities = CommunityUser::where('user_id', auth()->id())->pluck('community_id')->toArray();
@@ -137,6 +143,7 @@ class CommunityController extends Controller
             'funding_purpose' => 'required|string',
             'goal' => 'required|numeric|min:0',
             'max_members' => 'nullable|numeric|min:0',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $community = new Community;
@@ -149,6 +156,8 @@ class CommunityController extends Controller
         }
         $community->progress = 0;
         $community->user_id = auth()->id();
+        $community->image = $request->file('image')->store('posts', 'public');
+        $community->is_reviewed = false;
 
         $community->save();
 

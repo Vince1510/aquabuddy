@@ -4,7 +4,7 @@
 
             @if(request()->routeIs('profile.edit', 'profile.history', 'profile.subscription', 'animals', 'overview', 'receipt'))
                 <button type="button" @click="$dispatch('toggle-sidebar')" class="relative z-50 inline-flex items-center justify-center
-                                        p-2 rounded-md text-black hover:bg-[#FFFFFF] focus:outline-none">
+                                            p-2 rounded-md text-black hover:bg-[#FFFFFF] focus:outline-none">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -24,6 +24,10 @@
                 <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
                 <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
                 <a href="{{ route('animals') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Profile</a>
+
+                @if(auth()->check() && auth()->user()->role !== 0)
+                    <a href="{{ route('admin') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Admin</a>
+                @endif
             </div>
         </div>
 
@@ -75,16 +79,20 @@
             <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
             <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
             <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
-            <a href="{{ route('animals') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Profile</a>
-            @auth
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="text-left text-sm text-[#172b40] hover:text-[#089fbd]">Log out</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Log in</a>
-            @endauth
-            <a href="{{ route('donate') }}" class="text-sm font-bold text-[#089fbd]">Donate Now</a>
+            <<<<<<< HEAD <a href="{{ route('animals') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">
+                Profile</a>
+                @auth
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="text-left text-sm text-[#172b40] hover:text-[#089fbd]">Log out</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Log in</a>
+                @endauth
+                =======
+                <a href="{{ route('admin') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Admin</a>
+                >>>>>>> a9edc9920355cb3c57800fac9ee2527702106d70
+                <a href="{{ route('donate') }}" class="text-sm font-bold text-[#089fbd]">Donate Now</a>
         </div>
     </div>
 </nav>
