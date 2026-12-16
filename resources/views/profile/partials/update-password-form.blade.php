@@ -1,6 +1,6 @@
 <section class="flex flex-1 flex-col">
     <header>
-        <h2 class="text-2xl font-extrabold text-blue-950">
+        <h2 class="text-2xl font-extrabold text-brand-navy">
             Update Password
         </h2>
 

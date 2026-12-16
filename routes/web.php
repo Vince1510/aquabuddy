@@ -47,6 +47,7 @@ Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::get('/donate/success', [DonateController::class, 'success'])->name('donate.success');
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
+Route::get('/receipt', fn () => redirect()->route('profile.history'));
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
 Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('profile');
 

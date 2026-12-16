@@ -10,13 +10,13 @@
         class=" px-6 pb-20 pt-10 text-white sm:px-10 sm:pb-24 sm:pt-14">
         <div class="mx-auto max-w-6xl ">
             <a href="{{ route('community') }}"
-                class="inline-flex items-center gap-2 text-sm font-semibold text-[#a2e8ef] hover:text-white bg-[#062139] p-2 rounded-md">
+                class="inline-flex items-center gap-2 text-sm font-semibold text-brand-cyan-light hover:text-white bg-brand-ocean p-2 rounded-md">
                 <span aria-hidden="true">←</span> All communities
             </a>
 
-            <div class="mt-8 grid items-center gap-8 md:grid-cols-[minmax(12rem,0.8fr)_1.2fr_18rem] md:gap-10">
+            <div class="mt-8 grid items-center gap-8 md:grid-cols-community-detail md:gap-10">
                 <div role="img" aria-label="{{ $community->name }} community badge"
-                    class="relative mx-auto flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border-8 border-[#a2e8ef] bg-gradient-to-br from-[#a2e8ef] via-[#00aebe] to-[#08789b] text-[#062139] shadow-xl sm:h-64 sm:w-64">
+                    class="relative mx-auto flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border-8 border-brand-cyan-light bg-gradient-to-br from-brand-cyan-light via-brand-cyan to-brand-cyan-dark text-brand-ocean shadow-xl sm:h-64 sm:w-64">
                     @if ($community->profile_image)
                         <img src="{{ asset('storage/' . $community->profile_image) }}" alt=""
                              class="absolute inset-0 h-full w-full object-cover">
@@ -34,40 +34,37 @@
                     @endif
                 </div>
 
-                <div class="bg-[#062139] p-2 rounded-md max-w-fit">
-                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#a2e8ef]">Community</p>
-                    <h1 class="mt-2 text-4xl font-bold tracking-tight text-[#00c5d8] sm:text-5xl">
+                <div class="bg-brand-ocean p-2 rounded-md max-w-fit">
+                    <p class="text-sm font-bold uppercase tracking-widest text-brand-cyan-light">Community</p>
+                    <h1 class="mt-2 text-4xl font-bold tracking-tight text-brand-cyan sm:text-5xl">
                         {{ $community->name }}
                     </h1>
                 </div>
 
-                <aside class="rounded-xl bg-white p-5 text-[#071d33] shadow-lg">
+                <aside class="rounded-md bg-white p-5 text-brand-navy shadow-lg">
                     @if($joined)
-                        <p class="rounded-md bg-[#00c5d8] px-3 py-2 text-center text-sm font-semibold">
+                        <p class="rounded-md bg-brand-cyan px-3 py-2 text-center text-sm font-semibold">
                             You are a member
                         </p>
                         <a href="{{ route('community.donate', ['id' => $community->id]) }}"
-                            class="mt-5 flex w-full items-center justify-center rounded-md bg-[#00c5d8] px-4 py-3 font-semibold hover:bg-[#55dce8]">
+                            class="mt-5 flex w-full items-center justify-center rounded-md bg-brand-cyan px-4 py-3 font-semibold hover:bg-brand-cyan-hover">
                             Support this team
                         </a>
                         <form action="{{ route('community.leave') }}" method="POST" class="mt-3">
                             @csrf
                             <input type="hidden" name="community_id" value="{{ $community->id }}">
-                            <button type="submit"
-                                class="w-full rounded-md border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">
-                                Leave this community
-                            </button>
+                            <x-secondary-button type="submit">Leave this community</x-secondary-button>
                         </form>
 
                         <img src="{{ asset('ShareIcon.svg') }}" alt="Share" id="share-button"
                             data-user-id="{{ auth()->id() }}" class="max-h-10 mt-4 hover:cursor-pointer">
                     @else
-                        <p class="rounded-md bg-[#00c5d8] px-3 py-2 text-sm font-semibold">
+                        <p class="rounded-md bg-brand-cyan px-3 py-2 text-sm font-semibold">
                             Plastic cleanup goal <span class="float-right">
                                 {{ Number::abbreviate($community->goal * 640, 1) }} bottles
                             </span>
                         </p>
-                        <p class="mt-2 text-center text-xs text-[#4c4c4c]">
+                        <p class="mt-2 text-center text-xs text-gray-700">
                             Fundraising target: €{{ number_format($community->goal, 0, ',', '.') }}
                         </p>
                         <p class="mt-5 text-center font-medium">Join this community</p>
@@ -75,7 +72,7 @@
                             @csrf
                             <input type="hidden" name="community_id" value="{{ $community->id }}">
                             <button type="submit"
-                                class="w-full rounded-md bg-[#00c5d8] px-4 py-3 font-semibold hover:bg-[#55dce8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071d33]">
+                                class="w-full rounded-md bg-brand-cyan px-4 py-3 font-semibold hover:bg-brand-cyan-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
                                 Join Team
                             </button>
                         </form>
@@ -86,33 +83,33 @@
     </section>
 
     <section class="-mt-10 px-6 sm:px-10">
-        <div class="mx-auto max-w-5xl rounded-3xl bg-white p-6 shadow-lg sm:p-8">
-            <h2 class="text-2xl font-bold text-[#202c35]">Plastic cleanup goal</h2>
-            <p class="mt-2 text-3xl font-bold text-[#202c35]">
+        <div class="mx-auto max-w-5xl rounded-md bg-white p-6 shadow-lg sm:p-8">
+            <h2 class="text-2xl font-bold text-brand-ink">Plastic cleanup goal</h2>
+            <p class="mt-2 text-3xl font-bold text-brand-ink">
                 {{ Number::abbreviate($community->goal * 640, 1) }} bottles
             </p>
-            <p class="text-sm text-[#4c4c4c]">of plastic to clean up</p>
+            <p class="text-sm text-gray-700">of plastic to clean up</p>
             <div class="mt-4 flex items-center gap-4">
-                <div class="h-3 flex-1 overflow-hidden rounded-full bg-[#062139]" role="progressbar"
+                <div class="h-3 flex-1 overflow-hidden rounded-full bg-brand-ocean" role="progressbar"
                     aria-label="{{ $community->name }} fundraising progress" aria-valuemin="0" aria-valuemax="100"
                     aria-valuenow="{{ (int) $progressPercentage }}">
-                    <div class="h-full rounded-full bg-[#00c5d8]" style="width: {{ $progressPercentage }}%"></div>
+                    <div class="h-full rounded-full bg-brand-cyan" style="width: {{ $progressPercentage }}%"></div>
                 </div>
-                <span class="whitespace-nowrap text-sm text-[#202c35]">
+                <span class="whitespace-nowrap text-sm text-brand-ink">
                     {{ Number::abbreviate($community->goal * 640, 1) }} bottles
                 </span>
             </div>
-            <p class="mt-3 text-right text-sm text-[#4c4c4c]">
+            <p class="mt-3 text-right text-sm text-gray-700">
                 {{ Number::abbreviate($community->progress * 640, 1) }} bottles cleaned
             </p>
-            <p class="text-right text-xs text-[#4c4c4c]">
+            <p class="text-right text-xs text-gray-700">
                 €{{ number_format($community->progress, 0, ',', '.') }} raised toward
                 €{{ number_format($community->goal, 0, ',', '.') }} fundraising goal
             </p>
         </div>
     </section>
     <section class="mx-auto max-w-5xl px-6 pt-10 sm:px-10">
-        <h2 class="text-2xl font-bold text-[#202c35] mb-0">Latest post</h2>
+        <h2 class="text-2xl font-bold text-brand-ink mb-0">Latest post</h2>
         @if (empty($lastPost))
             <p>There are no posts yet.</p>
         @else
@@ -134,13 +131,13 @@
             @endif
         </div>
 
-        <h2 class="text-2xl font-bold text-[#202c35]">About this community</h2>
-        <p class="mt-3 leading-relaxed text-[#4c4c4c]">
+        <h2 class="text-2xl font-bold text-brand-ink">About this community</h2>
+        <p class="mt-3 leading-relaxed text-gray-700">
             {{ $community->description ?: $community->name . ' brings people together to protect the ocean and make a difference.' }}
         </p>
         <details class="group mt-3">
             <summary
-                class="inline-flex cursor-pointer list-none items-center gap-2 rounded font-semibold text-[#08789b] hover:text-[#062139] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08789b]">
+                class="inline-flex cursor-pointer list-none items-center gap-2 rounded font-semibold text-brand-cyan-dark hover:text-brand-ocean focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-dark">
                 <span class="group-open:hidden">More</span>
                 <span class="hidden group-open:inline">Less</span>
                 <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"
@@ -152,7 +149,7 @@
                         clip-rule="evenodd" />
                 </svg>
             </summary>
-            <div class="mt-3 max-w-3xl space-y-3 leading-relaxed text-[#4c4c4c]">
+            <div class="mt-3 max-w-3xl space-y-3 leading-relaxed text-gray-700">
                 <p>
                     {{ $community->name }} brings together people who care about the ocean and want to create lasting
                     change.
@@ -169,18 +166,18 @@
     </section>
 
     <section class="mx-auto max-w-5xl px-6 pt-10 sm:px-10">
-        <h2 class="text-2xl font-bold text-[#202c35]">How funds will be used</h2>
-        <p class="mt-3 leading-relaxed text-[#4c4c4c]">
+        <h2 class="text-2xl font-bold text-brand-ink">How funds will be used</h2>
+        <p class="mt-3 leading-relaxed text-gray-700">
             {{ $community->funding_purpose ?: 'This community has not provided these details yet.' }}
         </p>
     </section>
 
     <section class="mx-auto max-w-5xl px-6 py-10 sm:px-10">
-        <h2 class="text-2xl font-bold text-[#000]">Members</h2>
+        <h2 class="text-2xl font-bold text-black">Members</h2>
         <p class="mt-2 text-sm text-black">{{ $community->users_count }} people working toward this goal</p>
         <div class="mt-5 flex flex-wrap gap-3" aria-label="Community members">
             @for($member = 0; $member < min(12, $community->users_count); $member++)
-                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#e5e5e5] text-[#666]"
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gray-200 text-gray-600"
                     aria-hidden="true">
                     <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
                         <circle cx="12" cy="7" r="4" />
@@ -191,29 +188,29 @@
         </div>
     </section>
 
-    <section class="bg-[#f1f6f7] px-6 py-10 sm:px-10">
+    <section class="bg-brand-surface px-6 py-10 sm:px-10">
         <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
             <div>
-                <h2 class="text-2xl font-bold text-[#202c35]">Team ocean</h2>
-                <p class="mt-3 text-[#4c4c4c]">Donate to grow your ocean and celebrate the progress you make
+                <h2 class="text-2xl font-bold text-brand-ink">Team ocean</h2>
+                <p class="mt-3 text-gray-700">Donate to grow your ocean and celebrate the progress you make
                     together.</p>
             </div>
         </div>
-        <div class="relative h-[800px] w-full mt-5 rounded-lg">
+        <div class="relative mt-5 h-ocean-tank w-full rounded-md">
             @include('ocean')
         </div>
     </section>
     @if($referredBy && !$joined)
         <x-modal name="referred-modal" :show="true" class="bg-black text-white">
-            <div class="bg-[#071D33] p-4 flex flex-col justify-between gap-4">
+            <div class="bg-brand-navy p-4 flex flex-col justify-between gap-4">
                 <div class="w-full flex justify-between gap-4">
                     <div>
-                        <h3 class="text-[#A8EAF0]">Referred by {{ $referredBy->name }}</h3>
-                        <p class="text-[#A8EAF0]">Join this community to support {{ $referredBy->name }}'s efforts.</p>
+                        <h3 class="text-brand-cyan-light">Referred by {{ $referredBy->name }}</h3>
+                        <p class="text-brand-cyan-light">Join this community to support {{ $referredBy->name }}'s efforts.</p>
                     </div>
 
                     <button type="button" x-data="" x-on:click="$dispatch('close-modal', 'referred-modal')"
-                        class="text-[#A8EAF0] text-5xl">
+                        class="text-brand-cyan-light text-5xl">
                         X
                     </button>
                 </div>

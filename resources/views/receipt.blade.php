@@ -1,77 +1,62 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Donation receipt</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
+<x-app-layout>
     <style>
         @page {
             size: A4;
             margin: 15mm;
         }
     </style>
-</head>
-
-<body class="bg-slate-100 p-8 print:bg-white print:p-0">
-    <main class=" flex flex-col gap-10">
-        <section
-            class="mx-auto max-w-2xl rounded-xl bg-white p-8 shadow print:max-w-none print:rounded-none print:p-0 print:hidden">
-            <h1 class=" text-xl mb-5 font-bold">Your credentials</h1>
-            <form id="credentials" class=" flex flex-col gap-2">
-                <div class="flex items-center gap-2">
-                    <x-input name="firstName">First name</x-input>
-                    <x-input name="lastName">Last name</x-input>
+    <main class="min-h-screen bg-gray-100 px-4 py-8 print:bg-white print:px-0 print:py-0">
+        <div class="mx-auto flex max-w-4xl flex-col gap-6">
+            <section class="rounded-md border border-gray-200 bg-white p-6 shadow-sm print:hidden">
+                <h1 class="mb-5 text-xl font-bold text-gray-900">Your credentials</h1>
+                <form id="credentials" class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-4 sm:flex-row">
+                        <x-input name="firstName">First name</x-input>
+                        <x-input name="lastName">Last name</x-input>
+                    </div>
+                    <x-input name="address-input">Address</x-input>
+                </form>
+            </section>
+            <section class="rounded-md border border-gray-200 bg-white p-6 shadow-sm print:border-0 print:p-0 print:shadow-none">
+                <div class="mb-6 flex items-center justify-between print:hidden">
+                    <a href="{{ route('profile.history') }}"
+                        class="font-semibold text-brand-cyan-dark hover:text-brand-ocean">Back</a>
+                    <button type="button" onclick="window.print()"
+                        class="rounded-sm bg-brand-cyan px-4 py-2 font-semibold text-brand-navy hover:bg-brand-cyan-hover">
+                        Save as PDF
+                    </button>
                 </div>
-                <address></address>
-                <x-input name="address-input">Address</x-input>
-            </form>
-        </section>
-        <section
-            class="mx-auto max-w-2xl rounded-xl bg-white p-8 shadow print:max-w-none print:rounded-none print:p-0 print:shadow-none">
 
-            <div class="mb-6 flex justify-between items-center print:hidden">
-                <a href="{{ route('profile.history') }}"
-                    class=" font-semibold text-blue-600 hover:text-blue-400">back</a>
-                <button type="button" onclick="window.print()"
-                    class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
-                    Save as PDF
-                </button>
-            </div>
+                <img class="mx-auto mb-6 h-24 w-auto object-contain" src="{{ asset('logo.svg') }}" alt="AquaBuddy">
+                <h1 class="mb-6 text-2xl font-bold text-gray-900">Donation receipt</h1>
 
-            <img class=" w-full self-center h-40" src="{{ asset('logo.svg') }}" alt="">
-            <h1 class="mb-6 text-2xl font-bold text-slate-900">Donation receipt</h1>
+                <dl class="grid grid-cols-1 gap-x-6 gap-y-3 text-gray-700 sm:grid-cols-receipt">
+                    <dt class="font-semibold">Organisation</dt>
+                    <dd>Aqua Buddy</dd>
 
-            <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-slate-700">
+                    <dt class="font-semibold">Name</dt>
+                    <dd id="name"></dd>
 
-                <dt class="font-semibold">Organisation</dt>
-                <dd>Aqua Buddy</dd>
+                    <dt class="font-semibold">Address</dt>
+                    <dd id="address"></dd>
 
-                <dt class="font-semibold">Name</dt>
-                <dd id="name"></dd>
+                    <dt class="font-semibold">Email</dt>
+                    <dd>{{ $donation->user->email }}</dd>
 
-                <dt class="font-semibold">Address</dt>
-                <dd id="address"></dd>
+                    <dt class="font-semibold">Date</dt>
+                    <dd>{{ date('d-m-Y', strtotime($donation->created_at)) }}</dd>
 
-                <dt class="font-semibold">Email</dt>
-                <dd>{{ $donation->user->email }}</dd>
+                    <dt class="font-semibold">Value</dt>
+                    <dd>€{{ $donation->amount }}</dd>
 
-                <dt class="font-semibold">Date</dt>
-                <dd>{{ date('d-m-Y', strtotime($donation->created_at)) }}</dd>
-
-                <dt class="font-semibold">Value</dt>
-                <dd>€{{ $donation->amount }}</dd>
-
-                <dt class=" font-semibold">Donatienummer</dt>
-                <dd>#{{ $donation->id }}</dd>
-                <dt class=" font-semibold"> Signature</dt>
-                <dd class=" border-b-2 border-dotted border-black"></dd>
-            </dl>
-        </section>
+                    <dt class="font-semibold">Donation number</dt>
+                    <dd>#{{ $donation->id }}</dd>
+                    <dt class="font-semibold">Signature</dt>
+                    <dd class="border-b-2 border-dotted border-black"></dd>
+                </dl>
+            </section>
+        </div>
     </main>
-</body>
 <script>
     const credentialsForm = document.querySelector('#credentials');
     const firstNameInput = document.querySelector('#firstName');
@@ -82,13 +67,12 @@
     const receiptAddress = document.querySelector('#address');
 
     receiptName.textContent = firstNameInput.value + " " + lastNameInput.value;
-    receiptAddress.textContent = addressInput.value
+    receiptAddress.textContent = addressInput.value;
     credentialsForm.addEventListener('input', function () {
-        fullName = firstNameInput.value + " " + lastNameInput.value;
-        receiptName.textContent = fullName
+        const fullName = firstNameInput.value + " " + lastNameInput.value;
+        receiptName.textContent = fullName;
 
         receiptAddress.textContent = addressInput.value;
     })
 </script>
-
-</html>
+</x-app-layout>
