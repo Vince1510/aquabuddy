@@ -1,7 +1,6 @@
 <x-app-layout>
-    <main class="flex flex-col items-center gap-6 w-full">
-        <header
-            class=" flex items-center justify-center gap-64 mt-0 w-full m-0 bg-[rgb(6,33,57)] px-6 py-12 sm:px-10 sm:py-16">
+    <main class="flex flex-col items-center w-full bg-black bg-opacity-60">
+        <header class="flex items-center justify-center gap-64 w-full bg-[rgb(6,33,57)] px-6 py-12 sm:px-10 sm:py-16">
             <div class="flex flex-col w-96 justify-start gap-8">
                 <h1 class="text-5xl font-extrabold text-cyan-400">Welcome {{$user->name}}</h1>
                 <p class="text-2xl font-bold text-white">Every donation adds new life to your ocean. Keep contributing
@@ -23,33 +22,37 @@
                 </div>
             </div>
         </header>
-
-        <table class="text-black mt-2 mb-5">
-            <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
-                <th class="p-5 w-24 h-16"></th>
-                <th class="p-5 w-24 h-16">Species</th>
-                <th class="p-5 w-24 h-16">Quantity</th>
-                <th class="p-5 w-24 h-16">Worth</th>
-                <th class="p-5 w-24 h-16">Bottles intercepted</th>
-            </thead>
-            @forelse ($animals as $animal)
-                <tr class="">
-                    <td class="border-2 w-20 h-16 p-5"><img src="{{ asset($animal->image) }}" alt=""></td>
-                    <td class="border-2 w-20 h-16 p-5">{{ $animal->name }}</td>
-                    <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
-                    <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
-                    <td class="border-2 w-20 h-16 p-5">
-                        <div class="flex items-center gap-5 h-full w-full">
-                            <img class=" max-h-16" src="{{ asset('Bottle.svg') }}" alt="Bottle">
-                            <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640, precision: 1)  }}</span>
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5" class="p-5 text-center text-black">No animals from your donations yet.</td>
-                </tr>
-            @endforelse
-        </table>
+        <div class=" w-full h-auto flex justify-center relative">
+            <div class=" absolute w-full h-full z-20 bg-black bg-opacity-50">
+            </div>
+            @include('ocean')
+            <table class="text-black my-10 z-30 relative">
+                <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
+                    <th class="p-5 w-24 h-16"></th>
+                    <th class="p-5 w-24 h-16">Species</th>
+                    <th class="p-5 w-24 h-16">Quantity</th>
+                    <th class="p-5 w-24 h-16">Worth</th>
+                    <th class="p-5 w-24 h-16">Bottles intercepted</th>
+                </thead>
+                @forelse ($animals as $animal)
+                    <tr class="bg-white">
+                        <td class="border-2 w-20 h-16 p-5"><img src="{{ asset($animal->image) }}" alt=""></td>
+                        <td class="border-2 w-20 h-16 p-5">{{ $animal->name }}</td>
+                        <td class="border-2 w-20 h-16 p-5">{{ $animal->quantity }}</td>
+                        <td class="border-2 w-20 h-16 p-5">€{{ $animal->value }}</td>
+                        <td class="border-2 w-20 h-16 p-5">
+                            <div class="flex items-center gap-5 h-full w-full">
+                                <img class=" max-h-16" src="{{ asset('Bottle.svg') }}" alt="Bottle">
+                                <span>{{  Number::abbreviate($animal->value * $animal->quantity * 640, precision: 1)  }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="p-5 text-center text-black">No animals from your donations yet.</td>
+                    </tr>
+                @endforelse
+            </table>
+        </div>
     </main>
 </x-app-layout>

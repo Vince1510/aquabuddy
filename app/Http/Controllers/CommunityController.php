@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Animal;
 use App\Models\Community;
 use App\Models\CommunityUser;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class CommunityController extends Controller
@@ -70,7 +72,16 @@ class CommunityController extends Controller
         }
         $lastPost = $community->posts()->latest()->first();
 
-        return view('community-show', compact('community', 'joined', 'referredBy', 'lastPost'));
+        $donationsForCommunity = fn(Builder $query): Builder =>
+        $query->where('community_id', $community->id);
+
+        $animals = Animal::query()
+            ->whereHas('donations', $donationsForCommunity)
+            ->withCount(['donations as quantity' => $donationsForCommunity])
+            ->get();
+
+
+        return view('community-show', compact('community', 'joined', 'referredBy', 'lastPost', 'animals'));
     }
 
     public function search(Request $request)
