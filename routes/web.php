@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AnimalsController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\DonateController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\OceanController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/account', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/account', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/account/history', [HistoryController::class, 'index'])->name('profile.history');
+    Route::get('/account/subscription', [SubscriptionController::class, 'index'])->name('profile.subscription');
 });
 
 Route::get('/contact', function () {
@@ -66,3 +69,8 @@ require __DIR__ . '/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
 Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');
+
+Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+Route::get('/admin/{id}/review', [AdminController::class, 'approve'])->name('admin.approve');
+Route::get('admin/{id}/ban', [AdminController::class, 'ban'])->name('admin.ban');
+Route::get('admin/{id}/delete', [AdminController::class, 'delete'])->name('admin.delete');
