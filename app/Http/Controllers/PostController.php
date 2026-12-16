@@ -69,15 +69,8 @@ class PostController extends Controller
      */
     public function show(Post $post, Request $request)
     {
-        $previousRequest = Request::create(url()->previous());
-        $routeName = app('router')->getRoutes()->match($previousRequest)->getName();
-        if (Str::contains($routeName, 'posts')) {
-            $routeName = 'all posts';
-        } else {
-            $routeName = 'community';
-        }
         $post = Post::firstWhere('id', $request->route('postId'));
-        return view('posts-show', compact('post', 'routeName'));
+        return view('posts-show', compact('post'));
     }
 
     /**
