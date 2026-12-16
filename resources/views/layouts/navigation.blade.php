@@ -24,6 +24,9 @@
                 <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
                 <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
                 <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
+                @if(auth()->check() && auth()->user()->role !== 0)
+                    <a href="{{ route('admin') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Admin</a>
+                @endif
             </div>
         </div>
 
@@ -99,6 +102,7 @@
             <a href="{{ route('community') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Community</a>
             <a href="{{ route('contact') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Contact</a>
             <a href="{{ route('about') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">About us</a>
+            <a href="{{ route('admin') }}" class="text-sm text-[#172b40] hover:text-[#089fbd]">Admin</a>
             <a href="{{ route('donate') }}" class="text-sm font-bold text-[#089fbd]">Donate Now</a>
         </div>
     </div>

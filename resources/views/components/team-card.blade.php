@@ -17,7 +17,7 @@
     <div class="relative h-[200px] overflow-hidden rounded-md">
         <div
             aria-hidden="true"
-            class="absolute inset-0 scale-105 bg-cover bg-center blur-sm"
+            class="absolute inset-0 scale-105 bg-cover bg-center blur-[1px]"
             style="background-image: url('{{ asset('storage/' . $community->image) }}')">
         </div>
 
@@ -36,7 +36,8 @@
             </span>
         </h2>
     </div>
-    <div class="text-white px-14 py-16 flex flex-col gap-10">
+    <div class="text-white px-12 py-8 flex flex-col gap-4">
+        <p>{{$community->description}}</p>
         <div class=" flex items-center gap-2 text-[#A8EAF0]">
             <img class="h-full" src="{{ asset('profile.svg') }}" alt="users">
             <h3 class=" text-xl font font-semibold">{{ $memberCount ?? "0" }}</h3>
