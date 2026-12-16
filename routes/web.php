@@ -20,9 +20,7 @@ Route::get('/components', function () {
     return view('components');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/account', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -48,7 +46,7 @@ Route::get('/donate/success', [DonateController::class, 'success'])->name('donat
 Route::post('/donate/store', [DonateController::class, 'store'])->name('donate.store');
 
 Route::get('/ocean', [OceanController::class, 'index'])->name('ocean');
-Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('animals');
+Route::get('/profile', [AnimalsController::class, 'index'])->middleware('auth')->name('profile');
 
 Route::get('/community/{id}/posts', [PostController::class, 'index'])->name('community.posts');
 Route::get('/community/{id}/posts/create', [PostController::class, 'create'])->name('community.posts.create');
@@ -56,7 +54,7 @@ Route::post('/community/{id}/posts/store', [PostController::class, 'store'])->na
 Route::get('/community/{id}/posts/{postId}', [PostController::class, 'show'])->name('community.posts.show');
 Route::delete('/community/{id}/posts/{postId}/delete', [PostController::class, 'destroy'])->name('community.posts.delete');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 Route::get('/community', [CommunityController::class, 'index'])->name('community');
 Route::get('/community/search', [CommunityController::class, 'search'])->name('community.search');
 Route::get('/community/create', [CommunityController::class, 'create'])->name('community.create');
@@ -68,7 +66,7 @@ Route::get('/community/{id}/ocean', [OceanController::class, 'community'])->name
 Route::get('/community/{id?}/donate', [DonateController::class, 'index'])->name('community.donate');
 Route::get('/community/{id?}/{referred}', [CommunityController::class, 'show'])->name('community.referred');
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
 Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');
