@@ -27,11 +27,11 @@ class AnimalsController extends Controller
             }])
             ->get();
 
-        $Communities = CommunityUser::with('community')
+        $communities = CommunityUser::with('community')
             ->where('user_id', $userId)
             ->get();
 
-        return view('account', compact('animals', 'user', 'Communities'));
+        return view('account', compact('animals', 'user', 'communities'));
     }
 
     /**
