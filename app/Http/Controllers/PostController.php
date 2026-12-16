@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use Str;
 use Symfony\Component\Uid\DependencyInjection\RemoveUuid47TransformerPass;
 
 class PostController extends Controller
@@ -68,8 +69,15 @@ class PostController extends Controller
      */
     public function show(Post $post, Request $request)
     {
+        $previousRequest = Request::create(url()->previous());
+        $routeName = app('router')->getRoutes()->match($previousRequest)->getName();
+        if (Str::contains($routeName, 'posts')) {
+            $routeName = 'all posts';
+        } else {
+            $routeName = 'community';
+        }
         $post = Post::firstWhere('id', $request->route('postId'));
-        return view('posts-show', compact('post'));
+        return view('posts-show', compact('post', 'routeName'));
     }
 
     /**
