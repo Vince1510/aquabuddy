@@ -31,7 +31,7 @@ class AnimalsController extends Controller
             ->where('user_id', $userId)
             ->get();
 
-        return view('animals', compact('animals', 'user', 'Communities'));
+        return view('account', compact('animals', 'user', 'Communities'));
     }
 
     /**
