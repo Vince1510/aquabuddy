@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AnimalsController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\DonateController;
@@ -66,3 +67,7 @@ require __DIR__ . '/auth.php';
 
 Route::get('/receipt/{id}', [ReceiptController::class, 'index'])->name('receipt');
 Route::get('account/overview/{year?}', [ReceiptController::class, 'overview'])->name('overview');
+
+Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+Route::get('/admin/{id}/review', [AdminController::class, 'approve'])->name('admin.approve');
+Route::get('admin/{id}/ban', [AdminController::class, 'ban'])->name('admin.ban');
