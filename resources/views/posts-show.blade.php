@@ -10,7 +10,7 @@
                 <h1 class="font-extrabold text-5xl text-brand-cyan">{{ $post->title }}</h1>
                 <h2 class=" text-gray-300 font-light">By {{ $post->user->name }} in {{ $post->community->name }}</h2>
             </div>
-            <p>{{ $post->content }}</p>
+            <p class="text-balanced">{{ $post->content }}</p>
             <div class="flex absolute bottom-0 right-0 p-3">
                 <a class="hover:text-brand-cyan-light"
                     href="{{ route('community.posts', $post->community) }}">all posts &rarr;</a>
