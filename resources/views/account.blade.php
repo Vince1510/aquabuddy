@@ -1,20 +1,20 @@
 <x-app-layout>
     <main class="flex flex-col items-center w-full bg-black bg-opacity-60">
-        <header class="flex items-center justify-center gap-64 w-full bg-[rgb(6,33,57)] px-6 py-12 sm:px-10 sm:py-16">
+        <header class="flex items-center justify-center gap-64 w-full bg-brand-ocean px-6 py-12 sm:px-10 sm:py-16">
             <div class="flex flex-col w-96 justify-start gap-8">
-                <h1 class="text-5xl font-extrabold text-cyan-400">Welcome {{$user->name}}</h1>
+                <h1 class="text-5xl font-extrabold text-brand-cyan">Welcome {{$user->name}}</h1>
                 <p class="text-2xl font-bold text-white">Every donation adds new life to your ocean. Keep contributing
                     and
                     watch your impact grow.</p>
             </div>
-            <div class="bg-white flex flex-col gap-3 rounded-xl p-8 overflow-hidden max-w-80">
-                <h1 class="bg-cyan-400 text-[rgb(6,33,57)] text-4xl font-extrabold rounded-lg px-2 py-2 text-center">
+            <div class="flex max-w-80 flex-col gap-3 overflow-hidden rounded-md bg-white p-8">
+                <h1 class="rounded-md bg-brand-cyan px-2 py-2 text-center text-4xl font-extrabold text-brand-ocean">
                     Communities
                 </h1>
-                <div class="flex flex-col gap-3 max-h-[5.25rem] overflow-y-auto">
+                <div class="flex max-h-20 flex-col gap-3 overflow-y-auto">
                     @foreach($communities as $communityUser)
 
-                        <a class="px-6 text-sm text-[rgb(6,33,57)] hover:text-cyan-500"
+                        <a class="px-6 text-sm text-brand-ocean hover:text-brand-cyan"
                             href="{{ route('community.show', $communityUser->community_id) }}">
                             {{ $communityUser->community->name }}
                         </a>
@@ -27,7 +27,7 @@
             </div>
             @include('ocean')
             <table class="text-black my-10 z-30 relative">
-                <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
+                <thead class=" font-semibold text-xl bg-brand-ocean text-brand-cyan">
                     <th class="p-5 w-24 h-16"></th>
                     <th class="p-5 w-24 h-16">Species</th>
                     <th class="p-5 w-24 h-16">Quantity</th>

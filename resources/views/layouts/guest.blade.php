@@ -16,11 +16,11 @@
 </head>
 
 <body class="font-sans text-gray-900 antialiased">
-    <div class="min-h-screen flex flex-col sm:pt-0 bg-[#071D33]">
+    <div class="min-h-screen flex flex-col sm:pt-0 bg-brand-navy">
         @include('layouts.navigation')
 
 
-        <div class="mx-auto w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden sm:rounded-lg">
+        <div class="mx-auto mt-6 w-full overflow-hidden px-6 py-4 sm:max-w-md sm:rounded-md">
             {{ $slot }}
 
         </div>

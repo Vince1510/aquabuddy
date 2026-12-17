@@ -1,29 +1,29 @@
-<html>
+<x-app-layout>
+    <main class="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-6 py-10">
+        <h1 class="text-3xl font-bold text-brand-navy">Component showcase</h1>
 
-<head>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<main>
-    <div class=" flex flex-col gap-10 m-10 w-80">
-        <x-primary-button>Hier de inhoud van de knop</x-primary-button>
-        <x-secondary-button>Hier de inhoud van de knop</x-secondary-button>
-        <x-toggle-switch name="Hier de naam van de switch"></x-toggle-switch>
-        <x-input name="Hier de naam van de input"></x-input>
-        <x-search name="search">Vul hier de inhoud in</x-search>
+        <section class="grid gap-8 rounded-md border border-gray-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+            <div class="flex flex-col gap-6">
+                <h2 class="text-xl font-semibold text-gray-900">Actions and fields</h2>
+                <x-primary-button>Primary action</x-primary-button>
+                <x-secondary-button>Secondary action</x-secondary-button>
+                <x-toggle-switch name="component-switch">On</x-toggle-switch>
+                <x-input name="component-input">Input</x-input>
+                <x-search name="search">Search</x-search>
+            </div>
 
-    </div>
-    <x-form action="">
-        <h1 class=" text-3xl text-blue-950 font-bold">Example Form</h1>
-        <div class=" flex gap-1">
-            <x-input name="Voornaam"></x-input>
-            <x-input name="Achternaam"></x-input>
-        </div>
-        <x-input type="email" name="email"></x-input>
-        <x-input type="password" name="Wachtwoord"></x-input>
-        <x-primary-button type="submit">Inloggen</x-primary-button>
-    </x-form>
-    <x-team-card></x-team-card>
+            <x-form action="">
+                <h2 class="text-2xl font-bold text-brand-navy">Example form</h2>
+                <div class="flex w-full gap-2">
+                    <x-input name="firstName">First name</x-input>
+                    <x-input name="lastName">Last name</x-input>
+                </div>
+                <x-input type="email" name="email">Email</x-input>
+                <x-input type="password" name="password">Password</x-input>
+                <x-primary-button type="submit">Sign in</x-primary-button>
+            </x-form>
+        </section>
 
-</main>
-
-</html>
+        <x-team-card />
+    </main>
+</x-app-layout>

@@ -5,9 +5,9 @@
     </div>
     <section class=" flex items-center justify-center h-full">
         <div
-            class=" relative flex flex-col gap-5 p-10 rounded-xl mt-10 w-2/3 bg-[#062139] text-cyan-200 border-2 border-cyan-300">
+            class="relative mt-10 flex w-2/3 flex-col gap-5 rounded-md border-2 border-brand-cyan-light bg-brand-ocean p-10 text-brand-cyan-light">
             <div class=" flex flex-col gap-2">
-                <h1 class="font-extrabold text-5xl text-cyan-400">{{ $post->title }}</h1>
+                <h1 class="font-extrabold text-5xl text-brand-cyan">{{ $post->title }}</h1>
                 <h2 class=" text-gray-300 font-light">By {{ $post->user->name }} in {{ $post->community->name }}</h2>
             </div>
             <p class="text-balanced break-words">{{ $post->content }}</p>
