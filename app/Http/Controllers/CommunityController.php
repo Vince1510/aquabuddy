@@ -56,9 +56,9 @@ class CommunityController extends Controller
         }
 
         $joined = auth()->check() && CommunityUser::query()
-            ->where('user_id', auth()->id())
-            ->where('community_id', $community->getKey())
-            ->exists();
+                ->where('user_id', auth()->id())
+                ->where('community_id', $community->getKey())
+                ->exists();
 
         $referredById = $request->query('user') ?? $request->route('referred');
         $idInCommunity = CommunityUser::where('user_id', $referredById)
@@ -72,8 +72,7 @@ class CommunityController extends Controller
         }
         $lastPost = $community->posts()->latest()->first();
 
-        $donationsForCommunity = fn(Builder $query): Builder =>
-        $query->where('community_id', $community->id);
+        $donationsForCommunity = fn(Builder $query): Builder => $query->where('community_id', $community->id);
 
         $animals = Animal::query()
             ->whereHas('donations', $donationsForCommunity)
@@ -149,7 +148,7 @@ class CommunityController extends Controller
             return redirect(route('login'));
         }
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:18',
             'description' => 'required|string',
             'funding_purpose' => 'required|string',
             'goal' => 'required|numeric|min:0',
