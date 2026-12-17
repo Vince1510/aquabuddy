@@ -2,7 +2,7 @@
     <main class="min-h-screen bg-white px-4 py-10">
         <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 lg:grid-cols-2">
             <section class="w-full rounded-md border-2 border-gray-300 bg-gray-200 p-8 lg:col-span-2">
-                <h2 class="text-2xl font-extrabold text-blue-950">
+                <h2 class="text-2xl font-extrabold text-brand-navy">
                     Your donations
                 </h2>
                 <p class="mt-1 text-sm text-gray-700 mb-5">View your donation history and print receipts</p>

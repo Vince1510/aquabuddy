@@ -1,7 +1,13 @@
 <x-app-layout>
-    <section class="bg-[#062139] px-6 py-12 text-white sm:px-10 sm:py-16">
+    @if (session('success'))
+        <div role="status" class="mx-auto max-w-6xl px-6 pt-6 sm:px-10">
+            <x-auth-session-status :status="session('success')" />
+        </div>
+    @endif
+
+    <section class="bg-brand-ocean px-6 py-12 text-white sm:px-10 sm:py-16">
         <div class="mx-auto max-w-6xl gap-4 flex flex-col">
-            <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#a2e8ef]">Find your goal</p>
+            <p class="text-sm font-bold uppercase tracking-widest text-brand-cyan-light">Find your goal</p>
             <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">Community Browser</h1>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
                 Join ocean lovers working together to make a difference. Pick a team and help its goal grow.
@@ -32,16 +38,16 @@
 
 
     <x-modal name="search-modal" class="bg-black text-white">
-        <div class="bg-[#071D33] p-4 flex flex-col gap-4">
+        <div class="bg-brand-navy p-4 flex flex-col gap-4">
             <div class="flex justify-between">
                 <h2 class="text-white text-5xl">Filter</h2>
                 <button type="button" x-data="" x-on:click="$dispatch('close-modal', 'search-modal')"
-                        class="text-[#A8EAF0] text-5xl">
+                        class="text-brand-cyan-light text-5xl">
                     X
                 </button>
             </div>
 
-            <h3 class="text-[#A8EAF0]">Goal</h3>
+            <h3 class="text-brand-cyan-light">Goal</h3>
             <div>
                 <input type="text" id="goal-min" name="goal-min" form="community-search" placeholder="Min"
                        value="{{ request('goal-min') }}">
@@ -49,7 +55,7 @@
                        value="{{ request('goal-max') }}">
             </div>
 
-            <h3 class="text-[#A8EAF0]">Members</h3>
+            <h3 class="text-brand-cyan-light">Members</h3>
             <div>
                 <input type="text" id="members-min" name="members-min" form="community-search" placeholder="Min"
                        value="{{ request('members-min') }}">

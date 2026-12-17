@@ -1,9 +1,9 @@
 <x-app-layout>
     <main class=" bg-white flex items-center min-h-full w-full flex-col gap-6 pb-16 text-gray-900">
-        <header class=" flex flex-col items-center justify-center mt-0 w-full m-0 bg-[rgb(6,33,57)] py-5 min-h-72">
+        <header class=" flex flex-col items-center justify-center mt-0 w-full m-0 bg-brand-ocean py-5 min-h-72">
             <div class="flex flex-col items-center justify-center gap-5">
                 <h1 class="text-2xl font-extrabold text-white">Total amount donated</h1>
-                <span class=" text-5xl text-[#A8EAF0]">€ {{$totalDonation}}</span>
+                <span class=" text-5xl text-brand-cyan-light">€ {{$totalDonation}}</span>
                 <a href="{{ route('overview') }}">
                     <x-primary-button class=" flex p-1 gap-1 items-center justify-center"> <img class=" h-7 p-0"
                             src="{{ asset('printIcon.svg') }}"><span class=" w-1/2">Yearly overview</span>
@@ -13,7 +13,7 @@
         </header>
         <section>
             <table class="text-black mt-2">
-                <thead class=" font-semibold text-xl bg-[rgb(6,33,57)] text-cyan-400">
+                <thead class=" font-semibold text-xl bg-brand-ocean text-brand-cyan">
                     <tr>
                         <th class="p-5 w-48 h-16">Date</th>
                         <th class="p-5 w-52 h-16">Amount</th>
