@@ -104,110 +104,88 @@ Access is controlled via `users.role` (`tinyInteger`, default `0`) and Laravel's
 
 ## Database Schema & ERD
 
-> **Discrepancies corrected vs. earlier project notes:**
-> - Pivot tables are named `community_user` and `animal_donation` (not `community_users` or `donation_animals`).
-> - Community ownership uses `communities.user_id` (not `founder`).
-> - `users.email` is `string` (unique) and timestamps are `timestamp` columns.
-> - `communities.image` and `communities.profile_image` are `string` paths on the `public` storage disk, and `animals.image` was migrated from `binary` to `string` (public asset path).
-> - `posts` and `notifications` tables are implemented and actively used.
+The Mermaid diagram below reproduces the project's design ERD verbatim:
 
 ```mermaid
 erDiagram
-    USERS ||--o{ COMMUNITIES : "founds"
-    USERS ||--o{ COMMUNITY_USER : "joins"
-    COMMUNITIES ||--o{ COMMUNITY_USER : "has_member"
-    USERS ||--o{ DONATIONS : "makes"
-    COMMUNITIES ||--o{ DONATIONS : "receives"
-    DONATIONS ||--o{ ANIMAL_DONATION : "awards"
-    ANIMALS ||--o{ ANIMAL_DONATION : "awarded_in"
-    COMMUNITIES ||--o{ POSTS : "contains"
-    USERS ||--o{ POSTS : "authors"
+    users ||--o{ communities : "founds"
+    users ||--o{ community_users : "belongs_to"
+    communities ||--o{ community_users : "has_members"
+    users ||--o{ donations : "makes"
+    communities |o--o{ donations : "receives"
+    donations ||--o{ donation_animals : "unlocks"
+    animals ||--o{ donation_animals : "awarded_in"
 
-    USERS {
+    users {
         bigint id PK
-        tinyint role "0=user, >0=admin"
+        date created_at
+        bigint email
         varchar name
-        varchar email UK
-        timestamp email_verified_at "nullable"
         varchar password
-        varchar remember_token "nullable"
-        timestamp created_at
-        timestamp updated_at
+        bigint role
+        date updated_at
     }
 
-    COMMUNITIES {
+    communities {
         bigint id PK
-        bigint user_id FK "founder"
-        varchar name
-        text description
-        text funding_purpose "nullable"
+        bigint created_at
+        varchar description
+        bigint founder FK
+        varchar funding_purpose
         bigint goal
-        bigint progress
-        integer max_members "nullable"
-        varchar image "nullable, public disk"
-        varchar profile_image "nullable, public disk"
-        boolean is_reviewed "DB default true; set false on store"
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    COMMUNITY_USER {
-        bigint community_id FK "cascade on community delete"
-        bigint user_id FK
-    }
-
-    DONATIONS {
-        bigint id PK
-        bigint user_id FK "nullable for guests"
-        bigint community_id FK "nullable, cascade on community delete"
-        float amount "10,2"
-        boolean monthly "default false"
-        varchar subscription_status "default active"
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    ANIMALS {
-        bigint id PK
+        blob image
+        bigint max_members
         varchar name
-        bigint value
-        varchar image "asset path"
-        timestamp created_at
-        timestamp updated_at
+        bigint progress
+        bigint updated_at
     }
 
-    ANIMAL_DONATION {
-        bigint animal_id "unconstrained FK"
-        bigint donation_id "unconstrained FK"
-    }
-
-    POSTS {
-        bigint id PK
-        bigint community_id FK "cascade on community delete"
+    community_users {
+        bigint community_id FK
         bigint user_id FK
-        varchar title
-        text content
-        timestamp created_at
-        timestamp updated_at
     }
 
-    NOTIFICATIONS {
-        uuid id PK
-        varchar type
-        varchar notifiable_type
-        bigint notifiable_id
-        text data
-        timestamp read_at "nullable"
-        timestamp created_at
-        timestamp updated_at
+    donations {
+        bigint id PK
+        bigint amount
+        bigint community_id FK "bigint? (nullable)"
+        date created_at
+        boolean monthly
+        varchar subscription_status
+        date updated_at
+        bigint user_id FK
+    }
+
+    donation_animals {
+        bigint animal_id FK
+        bigint donation_id FK
+    }
+
+    animals {
+        bigint id PK
+        bigint created_at
+        blob image
+        varchar name
+        bigint updated_at
+        bigint value
     }
 ```
 
-### Key Table & Relationship Notes
+### Implementation Notes & Migration Differences
 
-- **`communities` -> `community_user`, `posts`, `donations`:** Foreign keys on `community_id` have `ON DELETE CASCADE` (added in `2026_12_16_094848_add_cascade_deletes_to_community_foreign_keys.php`), allowing admin deletion of communities with active members, posts, and donations.
-- **`animal_donation`:** Pivot table has no database-level foreign key constraints in its migration; Eloquent manages the `belongsToMany` relationship between `Donation` and `Animal`.
-- **Laravel system tables:** Standard migrations also create `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, and `failed_jobs` (`.env.example` configures `SESSION_DRIVER=database`, `CACHE_STORE=database`, and `QUEUE_CONNECTION=database`).
+While the ERD above captures the core domain design, the actual Laravel migrations in `database/migrations/` implement the following differences and additions:
+
+- **Table & column naming:** Pivot tables are named `community_user` (`CommunityUser`) and `animal_donation` (rather than `community_users` and `donation_animals`), and community ownership uses `communities.user_id` instead of `founder`.
+- **Actual column types & nullability:**
+  - `users`: `email` is `string` (unique), `role` is `tinyInteger` (default `0`), plus `email_verified_at` and `remember_token`; all timestamps are `timestamp`.
+  - `communities`: `description` and `funding_purpose` (`nullable`) are `text`; `max_members` is `integer` (`nullable`); `image` (`nullable`) and `profile_image` (`nullable`) are `string` paths on the `public` storage disk; `is_reviewed` (`boolean`, DB default `true`, set `false` in `CommunityController@store`) was added.
+  - `donations`: `amount` is `float(10, 2)`, `user_id` is `nullable` (for guest donations), and `subscription_status` defaults to `'active'`.
+  - `animals`: `image` was migrated from `binary` to `string` (storing public asset paths such as `animals/sardine.png`).
+- **Additional tables in migrations:**
+  - `posts` (`id`, `community_id` FK, `user_id` FK, `title` string, `content` text, timestamps) for community updates.
+  - `notifications` (`id` uuid PK, `type`, `notifiable` morphs, `data` text, `read_at` timestamp, timestamps) for database notifications (`CommunityNeedsApproval`, `CommunityApproved`).
+  - Standard Laravel system tables (`password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`).
+- **Foreign keys & cascades:** `community_id` on `community_user`, `posts`, and `donations` has `ON DELETE CASCADE` (`2026_12_16_094848_add_cascade_deletes_to_community_foreign_keys.php`). `animal_donation` has no database-level foreign key constraints in its migration.
 
 ---
 
