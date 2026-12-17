@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class AdminUserSeeder extends Seeder
@@ -13,11 +12,15 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = new User();
-        $admin->email = 'admin@admin.com';
-        $admin->name = 'Admin';
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@admin.com'],
+            [
+                'name' => 'Admin',
+                'password' => 'Aqu@Adm1n!',
+            ],
+        );
+
         $admin->role = 1;
-        $admin->password = 'Aqu@Adm1n!';
         $admin->save();
     }
 }

@@ -1,6 +1,6 @@
 <section class="space-y-6">
     <header>
-        <h2 class="text-2xl font-extrabold text-blue-950">
+        <h2 class="text-2xl font-extrabold text-brand-navy">
             Delete Account
         </h2>
 
