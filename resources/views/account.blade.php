@@ -22,7 +22,7 @@
                 </div>
             </div>
         </header>
-        <div class=" w-full h-auto flex justify-center relative">
+        <div class=" w-full h-auto flex justify-center relative min-h-[500px]">
             <div class=" absolute w-full h-full z-20 bg-black bg-opacity-50">
             </div>
             @include('ocean')
@@ -49,7 +49,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="p-5 text-center text-black">No animals from your donations yet.</td>
+                        <td colspan="5" class="p-5 text-center text-black bg-white">No animals from your donations yet.</td>
                     </tr>
                 @endforelse
             </table>
