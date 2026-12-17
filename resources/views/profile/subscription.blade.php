@@ -51,13 +51,13 @@
                         </div>
 
                         <div class="border-t border-gray-200 pt-6">
-                            <p class="text-sm font-semibold text-gray-500">Eerstvolgende afschrijving</p>
+                            <p class="text-sm font-semibold text-gray-500">Upcoming payment</p>
                             @if ($itemNextDebitDate !== null)
                                 <p class="mt-2 text-xl font-bold text-[rgb(6,33,57)]">
                                     {{ $itemNextDebitDate->translatedFormat('d F Y') }}
                                 </p>
                             @else
-                                <p class="mt-2 text-xl font-bold text-gray-500">Niet gepland</p>
+                                <p class="mt-2 text-xl font-bold text-gray-500">Not planned</p>
                             @endif
                         </div>
 
