@@ -6,8 +6,11 @@ use App\Models\Animal;
 use App\Models\Community;
 use App\Models\CommunityUser;
 use App\Models\User;
+use App\Notifications\CommunityNeedsApproval;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 
 class CommunityController extends Controller
 {
@@ -21,7 +24,7 @@ class CommunityController extends Controller
 
     public function join(Request $request)
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return redirect(route('login'));
         }
 
@@ -29,7 +32,7 @@ class CommunityController extends Controller
             'community_id' => 'required|numeric',
         ]);
 
-        if (!Community::where('id', $request['community_id'])->where('is_reviewed', true)->exists()) {
+        if (! Community::where('id', $request['community_id'])->where('is_reviewed', true)->exists()) {
             return redirect(route('community'));
         }
 
@@ -44,6 +47,28 @@ class CommunityController extends Controller
         $communityUser->save();
 
         return redirect()->back();
+    }
+
+    public function leave(Request $request): RedirectResponse
+    {
+        $userId = auth()->id();
+
+        if ($userId === null) {
+            return redirect()->route('login');
+        }
+
+        $validated = $request->validate([
+            'community_id' => ['required', 'integer', 'exists:communities,id'],
+        ]);
+
+        $communityId = (int) $validated['community_id'];
+
+        CommunityUser::query()
+            ->where('user_id', $userId)
+            ->where('community_id', $communityId)
+            ->delete();
+
+        return redirect()->route('community.show', $communityId);
     }
 
     public function show(Request $request)
@@ -79,7 +104,6 @@ class CommunityController extends Controller
             ->withCount(['donations as quantity' => $donationsForCommunity])
             ->get();
 
-
         return view('community-show', compact('community', 'joined', 'referredBy', 'lastPost', 'animals'));
     }
 
@@ -96,11 +120,11 @@ class CommunityController extends Controller
 
         $communities = Community::where(function ($query) use ($request) {
             if ($request->filled('name')) {
-                $query->where('name', 'like', '%' . $request->name . '%');
+                $query->where('name', 'like', '%'.$request->name.'%');
             }
 
             if ($request->filled('founder')) {
-                $query->where('founder', 'like', '%' . $request->founder . '%');
+                $query->where('founder', 'like', '%'.$request->founder.'%');
             }
 
             if ($request->filled('goal-min')) {
@@ -114,7 +138,7 @@ class CommunityController extends Controller
                 $allowedCommunities = CommunityUser::query()
                     ->select('community_id')
                     ->groupBy('community_id')
-                    ->havingRaw('COUNT(*) >= ?', [(int)$request->input('members-min')]);
+                    ->havingRaw('COUNT(*) >= ?', [(int) $request->input('members-min')]);
 
                 $query->whereIn('id', $allowedCommunities);
             }
@@ -122,7 +146,7 @@ class CommunityController extends Controller
                 $allowedCommunities = CommunityUser::query()
                     ->select('community_id')
                     ->groupBy('community_id')
-                    ->havingRaw('COUNT(*) <= ?', [(int)$request->input('members-max')]);
+                    ->havingRaw('COUNT(*) <= ?', [(int) $request->input('members-max')]);
 
                 $query->whereIn('id', $allowedCommunities);
             }
@@ -136,15 +160,16 @@ class CommunityController extends Controller
 
     public function create()
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return redirect()->route('login');
         }
+
         return view('community-create');
     }
 
     public function store(Request $request)
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return redirect(route('login'));
         }
         $request->validate([
@@ -154,6 +179,7 @@ class CommunityController extends Controller
             'goal' => 'required|numeric|min:0',
             'max_members' => 'nullable|numeric|min:0',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         $community = new Community;
@@ -167,12 +193,23 @@ class CommunityController extends Controller
         $community->progress = 0;
         $community->user_id = auth()->id();
         $community->image = $request->file('image')->store('posts', 'public');
+        if ($request->hasFile('profile_image')) {
+            $community->profile_image = $request->file('profile_image')->store('community-profiles', 'public');
+        }
         $community->is_reviewed = false;
 
         $community->save();
 
         $community->users()->attach(auth()->id());
 
-        return redirect()->route('community');
+        Notification::send(
+            User::query()->where('role', '>', 0)->get(),
+            new CommunityNeedsApproval((int) $community->getKey(), $community->name),
+        );
+
+        return redirect()->route('community')->with(
+            'success',
+            'Your community was created successfully. An admin will review it before it appears in the community browser.',
+        );
     }
 }

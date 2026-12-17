@@ -1,7 +1,9 @@
-<section class="absolute isolate inset-0 h-full w-full z-0 overflow-hidden bg-cover bg-center bg-no-repeat text-white"
-    style="background-image: linear-gradient(rgba(232, 235, 237, 0.18), rgba(6, 33, 57, 0.18)), url('{{ asset('background-ocean.png') }}')"
+<section class="absolute isolate inset-0 z-0 h-full w-full overflow-hidden bg-cover bg-center bg-no-repeat text-white"
     data-ocean aria-label="Animated ocean">
-    <div class="relative z-[3] w-full pt-8 text-center">
+    <div aria-hidden="true" class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        style="background-image: url('{{ asset('background-ocean.png') }}')"></div>
+    <div aria-hidden="true" class="absolute inset-0 z-0 bg-gradient-to-b from-white/20 to-brand-ocean/20"></div>
+    <div class="relative z-20 w-full pt-8 text-center">
         <h1 class="text-6xl font-extrabold text-black">
             @if (isset($community->name))
                 {{ $community->name }}'s ocean
@@ -10,7 +12,7 @@
     </div>
     @forelse ($animals as $animal)
         @for ($fishNumber = 0; $fishNumber < $animal->quantity; $fishNumber++)
-            <img class="absolute left-0 top-0 z-0 w-28 select-none drop-shadow-xl will-change-transform sm:w-36 lg:w-44"
+            <img class="absolute left-0 top-0 z-10 w-28 select-none drop-shadow-xl will-change-transform sm:w-36 lg:w-44"
                 src="{{ asset($animal->image) }}" alt="{{ $animal->name }}" draggable="false" data-animal>
         @endfor
     @empty
@@ -23,7 +25,7 @@
                 @endif
             </p>
             <a href="@if(isset($community)){{ route('community.donate', $community->id) }} @else {{ route('donate') }} @endif"
-                class="mt-4 inline-flex rounded-md bg-cyan-300 px-5 py-3 font-semibold text-slate-900 hover:bg-cyan-200">
+                class="mt-4 inline-flex rounded-sm bg-brand-cyan px-5 py-3 font-semibold text-brand-navy hover:bg-brand-cyan-hover">
                 Donate now
             </a>
         </div>
